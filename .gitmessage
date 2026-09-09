@@ -1,0 +1,6 @@
+
+# type: imperative summary (#issue)
+#
+# Types: feat, fix, refactor, style, docs, chore, ci, build, test, perf
+# Summary: English, imperative, at most 72 characters.
+# Then a blank line, and an optional body that explains why (not what).
