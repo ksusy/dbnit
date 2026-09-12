@@ -1,0 +1,89 @@
+# dbnit
+
+Find weak spots in your database before they hurt.
+
+## About
+
+**Problem.** Small teams design a database once and rarely review it. Tables end up without primary keys, foreign keys without indexes, timestamps that never update. Nobody notices until the app slows down or data becomes inconsistent.
+
+**Solution.** A public catalog of checks (rules, agent skills, packs) plus a schema analyzer. You paste SQL DDL and get findings with severity, an explanation and a ready SQL fix.
+
+**Users.** Students and junior developers, small teams without a DBA, teachers reviewing student databases.
+
+**Roles.**
+
+- Guest: browse the catalog, copy an install command.
+- Free: analyze schemas with basic rules, see history.
+- VIP: all rules, statistics, an AI-assisted improvement plan within a token quota.
+- Admin: manage the catalog and roles.
+
+**Module kinds.**
+
+- `RULE`: a deterministic check.
+- `SKILL`: an agent skill to install.
+- `AI`: AI-assisted analysis (VIP).
+- `PACK`: a ready set of modules.
+
+**Categories.** Structure, Keys & relations, Indexes, Triggers & timestamps, Constraints, Naming, Business logic, Packs.
+
+## Data entities
+
+| Entity | Purpose |
+| --- | --- |
+| Module | One check, skill or pack in the catalog. |
+| Category | Groups modules by topic. |
+| Platform | A tool or database a module works with. |
+| ModulePlatform | Join table: which modules work on which platforms. |
+| User | A person with a role (Guest, Free, VIP, Admin). |
+| Connection | A database a user wants to check. |
+| CheckRun | One run of checks against a connection. |
+| Finding | One problem found by a check run, with a fix. |
+
+## Lab plan
+
+| Lab | Topic | What dbnit gets |
+| --- | --- | --- |
+| 1 | Environment and first page | Repository, `index.html`, README, GitHub Pages |
+| 2 | Semantics and forms | Pages with semantic layout, "Suggest a module" form |
+| 3 | Flexbox and Grid | One stylesheet, page grid, module cards |
+| 4 | Responsive design and design system | Tokens, mobile-first layout, dark theme |
+| 5 | JavaScript and DOM | Theme switch, filters, search, details dialog |
+| 6 | TypeScript and Vite | Typed client built with Vite |
+| 7 | React | Components, forms, routing |
+| 8 | REST API | Express server with `/api/v1/modules` |
+| 9 | Database and CRUD | PostgreSQL schema, migration, seed, CRUD |
+| 10 | Security and deployment | Login, roles, hardening, live deployment |
+
+## Links
+
+- Versions signpost: <https://ksusy.github.io/dbnit/>
+- This lab: <https://ksusy.github.io/dbnit/lab-01/>
+- Repository: <https://github.com/ksusy/dbnit>
+
+## Run locally
+
+```sh
+git clone https://github.com/ksusy/dbnit.git
+cd dbnit
+git config commit.template .gitmessage
+```
+
+Open `index.html` in a browser. No install is needed yet. The last command turns on the commit message template.
+
+## Publishing
+
+Each push to a `lab-NN` branch runs a GitHub Actions workflow. It copies the site into `gh-pages/lab-NN/` and rebuilds the signpost page. Older versions stay frozen.
+
+One-time setup after the first run: **Settings → Pages → Deploy from a branch → `gh-pages` / (root)**.
+
+## AI usage
+
+Every AI use is listed here.
+
+| Lab | Tool | Purpose | How checked |
+| --- | --- | --- | --- |
+| 1 | Claude Code (Opus, Sonnet, Haiku); Antigravity CLI (Gemini) | Planning, drafting files and README; automated review against the lab requirements | Read every line, W3C validator, opened the page on desktop and phone |
+
+## License
+
+MIT. See [LICENSE](LICENSE).
