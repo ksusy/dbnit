@@ -14,7 +14,7 @@ Find weak spots in your database before they hurt.
 
 - Guest: browse the catalog, copy an install command.
 - Free: analyze schemas with basic rules, see history.
-- VIP: all rules, statistics, an AI-assisted improvement plan within a token quota.
+- VIP: use all rules, view statistics, get an AI-assisted improvement plan within a token quota.
 - Admin: manage the catalog and roles.
 
 **Module kinds.**
@@ -57,7 +57,7 @@ Find weak spots in your database before they hurt.
 ## Links
 
 - Versions signpost: <https://ksusy.github.io/dbnit/>
-- This lab: <https://ksusy.github.io/dbnit/lab-01/>
+- Lab 1: <https://ksusy.github.io/dbnit/lab-01/>
 - Repository: <https://github.com/ksusy/dbnit>
 
 ## Run locally
