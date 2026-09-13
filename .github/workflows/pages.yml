@@ -1,0 +1,88 @@
+name: Publish version to gh-pages
+
+on:
+  push:
+    branches: ["lab-*"]
+
+permissions:
+  contents: write # needed to push the gh-pages branch
+
+# One publish at a time, so two pushes never fight over gh-pages
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      # worktree = a second folder with another branch of the same repo
+      - name: Check out gh-pages into ./site
+        run: |
+          if git ls-remote --exit-code --heads origin gh-pages; then
+            # "src:dst" creates a local gh-pages branch from the remote one
+            git fetch origin gh-pages:gh-pages
+            git worktree add site gh-pages
+          else
+            # first run: the branch does not exist yet, start it empty
+            git worktree add --orphan -b gh-pages site
+          fi
+
+      # shortcut: copies root static files; lab 6 switches to the client/dist build
+      - name: Copy this version into site/<branch>/
+        run: |
+          rm -rf "site/$GITHUB_REF_NAME"
+          mkdir -p "site/$GITHUB_REF_NAME"
+          # leading "/" = skip only these top-level items, not same names deeper
+          rsync -a \
+            --exclude /.git --exclude /.github --exclude /docs \
+            --exclude /README.md --exclude /LICENSE --exclude /.gitmessage \
+            --exclude /.gitignore --exclude /site \
+            ./ "site/$GITHUB_REF_NAME/"
+
+      - name: Rebuild the signpost page (site/index.html)
+        run: |
+          {
+            echo '<!doctype html>'
+            echo '<html lang="en">'
+            echo '<head>'
+            echo '<meta charset="utf-8">'
+            echo '<meta name="viewport" content="width=device-width, initial-scale=1">'
+            echo '<title>dbnit — versions</title>'
+            echo '<meta name="description" content="All published lab versions of dbnit.">'
+            echo '</head>'
+            echo '<body>'
+            echo '<main>'
+            echo '<h1>dbnit versions</h1>'
+            echo '<ul>'
+            # the glob is already sorted: lab-01, lab-02 ... lab-10
+            for dir in site/lab-*/; do
+              name=$(basename "$dir")
+              # ${name#lab-} cuts the "lab-" prefix: lab-01 -> 01
+              echo "<li><a href=\"$name/\">Lab ${name#lab-}</a></li>"
+            done
+            echo '</ul>'
+            echo '<p><a href="https://github.com/ksusy/dbnit">Source code on GitHub</a></p>'
+            echo '</main>'
+            echo '</body>'
+            echo '</html>'
+          } > site/index.html
+
+      # without this file Pages runs Jekyll, which can hide some files
+      - name: Disable Jekyll
+        run: touch site/.nojekyll
+
+      - name: Commit and push
+        working-directory: site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          # a re-run with no changes must not fail
+          if ! git diff --cached --quiet; then
+            # ${GITHUB_SHA::7} = short commit hash, like git log --oneline
+            git commit -m "publish $GITHUB_REF_NAME @ ${GITHUB_SHA::7}"
+          fi
+          git push origin gh-pages
