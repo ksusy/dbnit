@@ -7,19 +7,48 @@
     <meta name="description" content="A web tool that checks database quality: it reviews the schema, suggests missing indexes and triggers, and builds an improvement plan.">
   </head>
   <body>
-    <main>
+    <header>
+      <a href="index.html">dbnit</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="platforms.html">Platforms</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main">
       <h1>dbnit</h1>
       <p>Find weak spots in your database before they hurt.</p>
-      <p>A web tool that checks database quality: it reviews the schema, suggests missing indexes and triggers, and builds an improvement plan.</p>
-      <h2>Planned features</h2>
-      <ul>
-        <li>Module catalog with filters and search</li>
-        <li>Module details</li>
-        <li>Suggest-a-module form</li>
-        <li>Schema analyzer: paste SQL DDL, get findings with a ready SQL fix</li>
-        <li>Accounts and roles</li>
-      </ul>
-      <p><a href="https://github.com/ksusy/dbnit">dbnit on GitHub</a></p>
+      <p>dbnit checks database quality and keeps a catalog of AI-tool modules: rules, skills, AI checks and packs.</p>
+      <section>
+        <h2>What dbnit checks</h2>
+        <ul>
+          <li>Structure: tables, columns and data types</li>
+          <li>Keys &amp; relations: primary and foreign keys</li>
+          <li>Indexes: missing or unused indexes</li>
+          <li>Triggers &amp; timestamps: created and updated times</li>
+          <li>Constraints: NOT NULL, UNIQUE and CHECK rules</li>
+          <li>Naming: consistent table and column names</li>
+          <li>Business logic: rules the data must follow</li>
+        </ul>
+      </section>
+      <section>
+        <h2>How it works</h2>
+        <ol>
+          <li>Paste your schema (DDL).</li>
+          <li>Get findings ranked by severity.</li>
+          <li>Apply the suggested SQL fix.</li>
+        </ol>
+      </section>
+      <section>
+        <h2>Get started</h2>
+        <p>Browse the <a href="catalog.html">catalog</a> or pick your tool on the <a href="platforms.html">platforms</a> page.</p>
+      </section>
     </main>
+    <footer>
+      <p>© 2026 dbnit · MIT License</p>
+      <p><a href="https://github.com/ksusy/dbnit">Source on GitHub</a></p>
+    </footer>
   </body>
 </html>
