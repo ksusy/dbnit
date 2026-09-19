@@ -107,6 +107,86 @@
           </dl>
         </article>
       </section>
+      <section>
+        <h2>Suggest a module</h2>
+        <p>Know a check that is missing? Send it to us. All fields are required unless marked optional.</p>
+        <form method="get">
+          <fieldset>
+            <legend>About the module</legend>
+            <p>
+              <label for="module-name">Module name</label>
+              <input type="text" id="module-name" name="name" required minlength="3" maxlength="60">
+            </p>
+            <p>
+              <label for="module-kind">Kind</label>
+              <select id="module-kind" name="kind" required>
+                <option value="">Choose a kind</option>
+                <option value="RULE">RULE</option>
+                <option value="SKILL">SKILL</option>
+                <option value="AI">AI</option>
+                <option value="PACK">PACK</option>
+              </select>
+            </p>
+            <fieldset>
+              <legend>Category</legend>
+              <p>
+                <input type="radio" id="category-structure" name="category" value="structure" required>
+                <label for="category-structure">Structure</label>
+              </p>
+              <p>
+                <input type="radio" id="category-keys-relations" name="category" value="keys-relations" required>
+                <label for="category-keys-relations">Keys &amp; relations</label>
+              </p>
+              <p>
+                <input type="radio" id="category-indexes" name="category" value="indexes" required>
+                <label for="category-indexes">Indexes</label>
+              </p>
+              <p>
+                <input type="radio" id="category-triggers-timestamps" name="category" value="triggers-timestamps" required>
+                <label for="category-triggers-timestamps">Triggers &amp; timestamps</label>
+              </p>
+              <p>
+                <input type="radio" id="category-constraints" name="category" value="constraints" required>
+                <label for="category-constraints">Constraints</label>
+              </p>
+              <p>
+                <input type="radio" id="category-naming" name="category" value="naming" required>
+                <label for="category-naming">Naming</label>
+              </p>
+              <p>
+                <input type="radio" id="category-business-logic" name="category" value="business-logic" required>
+                <label for="category-business-logic">Business logic</label>
+              </p>
+              <p>
+                <input type="radio" id="category-packs" name="category" value="packs" required>
+                <label for="category-packs">Packs</label>
+              </p>
+            </fieldset>
+            <p>
+              <label for="module-link">Link to source (optional)</label>
+              <input type="url" id="module-link" name="link" pattern="https://.*" aria-describedby="module-link-hint">
+            </p>
+            <p id="module-link-hint">Must start with https://.</p>
+            <p>
+              <label for="module-description">Describe the module</label>
+              <textarea id="module-description" name="description" required minlength="20" maxlength="500" rows="5" aria-describedby="module-description-hint"></textarea>
+            </p>
+            <p id="module-description-hint">20–500 characters.</p>
+          </fieldset>
+          <fieldset>
+            <legend>About you</legend>
+            <p>
+              <label for="author-email">Email</label>
+              <input type="email" id="author-email" name="email" required autocomplete="email">
+            </p>
+            <p>
+              <input type="checkbox" id="author-consent" name="consent" required>
+              <label for="author-consent">I agree that my suggestion can be published</label>
+            </p>
+          </fieldset>
+          <button type="submit">Send suggestion</button>
+        </form>
+      </section>
     </main>
     <footer>
       <p>© 2026 dbnit · MIT License</p>
