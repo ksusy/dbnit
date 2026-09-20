@@ -5,21 +5,106 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>dbnit — database quality checks</title>
     <meta name="description" content="A web tool that checks database quality: it reviews the schema, suggests missing indexes and triggers, and builds an improvement plan.">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   </head>
   <body>
-    <main>
+    <a href="#main">Skip to main content</a>
+    <header>
+      <a href="index.html"><img src="img/logo.svg" alt="dbnit home" width="120" height="32"></a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="catalog.html">Catalog</a></li>
+          <li><a href="platforms.html">Platforms</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main">
       <h1>dbnit</h1>
       <p>Find weak spots in your database before they hurt.</p>
-      <p>A web tool that checks database quality: it reviews the schema, suggests missing indexes and triggers, and builds an improvement plan.</p>
-      <h2>Planned features</h2>
-      <ul>
-        <li>Module catalog with filters and search</li>
-        <li>Module details</li>
-        <li>Suggest-a-module form</li>
-        <li>Schema analyzer: paste SQL DDL, get findings with a ready SQL fix</li>
-        <li>Accounts and roles</li>
-      </ul>
-      <p><a href="https://github.com/ksusy/dbnit">dbnit on GitHub</a></p>
+      <p>dbnit checks database quality and keeps a catalog of AI-tool modules: rules, skills, AI checks and packs.</p>
+      <figure>
+        <img src="img/schema-check.svg" alt="A table without a primary key, flagged by dbnit with a suggested ALTER TABLE fix" width="480" height="240">
+        <figcaption>A typical finding and its fix.</figcaption>
+      </figure>
+      <section>
+        <h2>What dbnit checks</h2>
+        <ul>
+          <li>Structure: tables, columns and data types</li>
+          <li>Keys &amp; relations: primary and foreign keys</li>
+          <li>Indexes: missing or unused indexes</li>
+          <li>Triggers &amp; timestamps: created and updated times</li>
+          <li>Constraints: NOT NULL, UNIQUE and CHECK rules</li>
+          <li>Naming: consistent table and column names</li>
+          <li>Business logic: rules the data must follow</li>
+        </ul>
+      </section>
+      <section>
+        <h2>How it works</h2>
+        <ol>
+          <li>Paste your schema (DDL).</li>
+          <li>Get findings ranked by severity.</li>
+          <li>Apply the suggested SQL fix.</li>
+        </ol>
+      </section>
+      <section>
+        <h2>Plans</h2>
+        <table>
+          <caption>Free and VIP plans compared</caption>
+          <thead>
+            <tr>
+              <th scope="col">Feature</th>
+              <th scope="col">Free</th>
+              <th scope="col">VIP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Browse catalog</th>
+              <td>Yes</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <th scope="row">Copy install command</th>
+              <td>Yes</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <th scope="row">Basic rules</th>
+              <td>Yes</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <th scope="row">All rules</th>
+              <td>No</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <th scope="row">Check history</th>
+              <td>No</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <th scope="row">Statistics</th>
+              <td>No</td>
+              <td>Yes</td>
+            </tr>
+            <tr>
+              <th scope="row">AI improvement plan</th>
+              <td>No</td>
+              <td>Yes, monthly token quota</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section>
+        <h2>Get started</h2>
+        <p>Browse the <a href="catalog.html">catalog</a> or pick your tool on the <a href="platforms.html">platforms</a> page.</p>
+      </section>
     </main>
+    <footer>
+      <p>© 2026 dbnit · MIT License</p>
+      <p><a href="https://github.com/ksusy/dbnit">Source on GitHub</a></p>
+    </footer>
   </body>
 </html>

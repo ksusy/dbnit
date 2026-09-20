@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <title>Plug</title>
+  <g fill="none" stroke="#222" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 6v10M31 6v10"/>
+    <path d="M10 16h28v8a14 14 0 0 1-28 0z"/>
+    <path d="M24 38v6"/>
+  </g>
+</svg>
