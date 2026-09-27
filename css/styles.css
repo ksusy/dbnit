@@ -128,10 +128,6 @@ code {
 }
 
 /* ===== Page layout: Grid with named areas ===== */
-.site-header {
-  grid-area: header;
-}
-
 .site-main {
   grid-area: main;
 }
@@ -184,6 +180,54 @@ code {
 
 .page-section {
   margin-top: var(--space-6);
+}
+
+/* ===== Header and nav: Flexbox ===== */
+.site-header {
+  grid-area: header;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.site-header__logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+}
+
+.site-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* min-height gives a big enough tap target */
+.site-nav__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  padding: 0 var(--space-3);
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-nav__link:hover {
+  color: var(--color-accent);
+}
+
+/* Current page: bold + bar, so it is not color only */
+.site-nav__link[aria-current="page"] {
+  font-weight: 800;
+  box-shadow: inset 0 -3px 0 var(--color-accent);
 }
 
 /* ===== Sidebar ===== */
