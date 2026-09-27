@@ -6,24 +6,28 @@
     <title>Platforms — dbnit</title>
     <meta name="description" content="Where dbnit modules go for Claude Code, Codex, Cursor, GitHub Copilot and Antigravity, and how to set them up in three steps.">
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;family=Manrope:wght@400;600;800&amp;display=swap">
+    <link rel="stylesheet" href="css/styles.css">
   </head>
-  <body>
-    <a href="#main">Skip to main content</a>
-    <header>
-      <a href="index.html"><img src="img/logo.svg" alt="dbnit home" width="120" height="32"></a>
+  <body class="page">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <a class="site-header__logo" href="index.html"><img src="img/logo.svg" alt="dbnit home" width="120" height="32"></a>
       <nav aria-label="Main">
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="catalog.html">Catalog</a></li>
-          <li><a href="platforms.html" aria-current="page">Platforms</a></li>
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Home</a></li>
+          <li><a class="site-nav__link" href="catalog.html">Catalog</a></li>
+          <li><a class="site-nav__link" href="platforms.html" aria-current="page">Platforms</a></li>
         </ul>
       </nav>
     </header>
-    <main id="main">
+    <main class="site-main" id="main">
       <h1>Platforms</h1>
-      <img src="img/plug.svg" alt="" width="48" height="48">
+      <img class="page-icon" src="img/plug.svg" alt="" width="48" height="48">
       <p>dbnit modules work with several AI coding tools. The module is the same everywhere; only the place it goes into is different.</p>
-      <section>
+      <section class="page-section" id="setup">
         <h2>Setup in three steps</h2>
         <ol>
           <li>Pick modules in the <a href="catalog.html">catalog</a>.</li>
@@ -31,7 +35,7 @@
           <li>Run it in your project root.</li>
         </ol>
       </section>
-      <section>
+      <section class="page-section" id="claude-code">
         <h2>Claude Code</h2>
         <p>Claude Code reads its instructions and extensions from these places.</p>
         <ul>
@@ -41,28 +45,28 @@
           <li><code>.claude/skills/</code></li>
         </ul>
       </section>
-      <section>
+      <section class="page-section" id="codex">
         <h2>Codex</h2>
         <p>Codex reads one instructions file in the project root.</p>
         <ul>
           <li><code>AGENTS.md</code></li>
         </ul>
       </section>
-      <section>
+      <section class="page-section" id="cursor">
         <h2>Cursor</h2>
         <p>Cursor keeps its project rules in one folder.</p>
         <ul>
           <li><code>.cursor/rules/</code></li>
         </ul>
       </section>
-      <section>
+      <section class="page-section" id="copilot">
         <h2>GitHub Copilot</h2>
         <p>Copilot reads a single instructions file inside the <code>.github</code> folder.</p>
         <ul>
           <li><code>.github/copilot-instructions.md</code></li>
         </ul>
       </section>
-      <section>
+      <section class="page-section" id="antigravity">
         <h2>Antigravity</h2>
         <p>Antigravity reads the shared instructions file and a rules folder.</p>
         <ul>
@@ -71,9 +75,20 @@
         </ul>
       </section>
     </main>
-    <footer>
-      <p>© 2026 dbnit · MIT License</p>
-      <p><a href="https://github.com/ksusy/dbnit">Source on GitHub</a></p>
+    <nav class="sidebar" aria-labelledby="sidebar-title">
+      <h2 class="sidebar__title" id="sidebar-title">On this page</h2>
+      <ul class="sidebar__list">
+        <li class="sidebar__item"><a href="#setup">Setup in three steps</a></li>
+        <li class="sidebar__item"><a href="#claude-code">Claude Code</a></li>
+        <li class="sidebar__item"><a href="#codex">Codex</a></li>
+        <li class="sidebar__item"><a href="#cursor">Cursor</a></li>
+        <li class="sidebar__item"><a href="#copilot">GitHub Copilot</a></li>
+        <li class="sidebar__item"><a href="#antigravity">Antigravity</a></li>
+      </ul>
+    </nav>
+    <footer class="site-footer">
+      <p class="site-footer__text">© 2026 dbnit · MIT License</p>
+      <p class="site-footer__text"><a href="https://github.com/ksusy/dbnit">Source on GitHub</a></p>
     </footer>
   </body>
 </html>
