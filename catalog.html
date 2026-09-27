@@ -100,81 +100,83 @@
       <section class="page-section">
         <h2>Suggest a module</h2>
         <p>Know a check that is missing? Send it to us. All fields are required unless marked optional.</p>
-        <form method="get">
-          <fieldset>
-            <legend>About the module</legend>
-            <p>
-              <label for="module-name">Module name</label>
-              <input type="text" id="module-name" name="name" required minlength="3" maxlength="60">
-            </p>
-            <p>
-              <label for="module-kind">Kind</label>
-              <select id="module-kind" name="kind" required>
+        <form class="form" method="get">
+          <fieldset class="form__group">
+            <legend class="form__legend">About the module</legend>
+            <div class="field">
+              <label class="field__label" for="module-name">Module name</label>
+              <input class="field__control" type="text" id="module-name" name="name" required minlength="3" maxlength="60">
+            </div>
+            <div class="field">
+              <label class="field__label" for="module-kind">Kind</label>
+              <select class="field__control" id="module-kind" name="kind" required>
                 <option value="">Choose a kind</option>
                 <option value="RULE">Rule</option>
                 <option value="SKILL">Skill</option>
                 <option value="AI">AI</option>
                 <option value="PACK">Pack</option>
               </select>
-            </p>
-            <fieldset>
-              <legend>Category</legend>
-              <p>
-                <input type="radio" id="category-structure" name="category" value="structure" required>
-                <label for="category-structure">Structure</label>
-              </p>
-              <p>
-                <input type="radio" id="category-keys-relations" name="category" value="keys-relations" required>
-                <label for="category-keys-relations">Keys &amp; relations</label>
-              </p>
-              <p>
-                <input type="radio" id="category-indexes" name="category" value="indexes" required>
-                <label for="category-indexes">Indexes</label>
-              </p>
-              <p>
-                <input type="radio" id="category-triggers-timestamps" name="category" value="triggers-timestamps" required>
-                <label for="category-triggers-timestamps">Triggers &amp; timestamps</label>
-              </p>
-              <p>
-                <input type="radio" id="category-constraints" name="category" value="constraints" required>
-                <label for="category-constraints">Constraints</label>
-              </p>
-              <p>
-                <input type="radio" id="category-naming" name="category" value="naming" required>
-                <label for="category-naming">Naming</label>
-              </p>
-              <p>
-                <input type="radio" id="category-business-logic" name="category" value="business-logic" required>
-                <label for="category-business-logic">Business logic</label>
-              </p>
-              <p>
-                <input type="radio" id="category-packs" name="category" value="packs" required>
-                <label for="category-packs">Packs</label>
-              </p>
+            </div>
+            <fieldset class="form__group">
+              <legend class="form__legend">Category</legend>
+              <div class="choices">
+                <div class="choice">
+                  <input class="choice__input" type="radio" id="category-structure" name="category" value="structure" required>
+                  <label class="choice__label" for="category-structure">Structure</label>
+                </div>
+                <div class="choice">
+                  <input class="choice__input" type="radio" id="category-keys-relations" name="category" value="keys-relations" required>
+                  <label class="choice__label" for="category-keys-relations">Keys &amp; relations</label>
+                </div>
+                <div class="choice">
+                  <input class="choice__input" type="radio" id="category-indexes" name="category" value="indexes" required>
+                  <label class="choice__label" for="category-indexes">Indexes</label>
+                </div>
+                <div class="choice">
+                  <input class="choice__input" type="radio" id="category-triggers-timestamps" name="category" value="triggers-timestamps" required>
+                  <label class="choice__label" for="category-triggers-timestamps">Triggers &amp; timestamps</label>
+                </div>
+                <div class="choice">
+                  <input class="choice__input" type="radio" id="category-constraints" name="category" value="constraints" required>
+                  <label class="choice__label" for="category-constraints">Constraints</label>
+                </div>
+                <div class="choice">
+                  <input class="choice__input" type="radio" id="category-naming" name="category" value="naming" required>
+                  <label class="choice__label" for="category-naming">Naming</label>
+                </div>
+                <div class="choice">
+                  <input class="choice__input" type="radio" id="category-business-logic" name="category" value="business-logic" required>
+                  <label class="choice__label" for="category-business-logic">Business logic</label>
+                </div>
+                <div class="choice">
+                  <input class="choice__input" type="radio" id="category-packs" name="category" value="packs" required>
+                  <label class="choice__label" for="category-packs">Packs</label>
+                </div>
+              </div>
             </fieldset>
-            <p>
-              <label for="module-link">Link to source (optional)</label>
-              <input type="url" id="module-link" name="link" pattern="https://.*" aria-describedby="module-link-hint">
-            </p>
-            <p id="module-link-hint">Must start with https://.</p>
-            <p>
-              <label for="module-description">Describe the module</label>
-              <textarea id="module-description" name="description" required minlength="20" maxlength="500" rows="5" aria-describedby="module-description-hint"></textarea>
-            </p>
-            <p id="module-description-hint">20–500 characters.</p>
+            <div class="field">
+              <label class="field__label" for="module-link">Link to source (optional)</label>
+              <input class="field__control" type="url" id="module-link" name="link" pattern="https://.*" aria-describedby="module-link-hint">
+              <p class="field__hint" id="module-link-hint">Must start with https://.</p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="module-description">Describe the module</label>
+              <textarea class="field__control field__control--area" id="module-description" name="description" required minlength="20" maxlength="500" rows="5" aria-describedby="module-description-hint"></textarea>
+              <p class="field__hint" id="module-description-hint">20–500 characters.</p>
+            </div>
           </fieldset>
-          <fieldset>
-            <legend>About you</legend>
-            <p>
-              <label for="author-email">Email</label>
-              <input type="email" id="author-email" name="email" required autocomplete="email">
-            </p>
-            <p>
-              <input type="checkbox" id="author-consent" name="consent" required>
-              <label for="author-consent">I agree that my suggestion can be published</label>
-            </p>
+          <fieldset class="form__group">
+            <legend class="form__legend">About you</legend>
+            <div class="field">
+              <label class="field__label" for="author-email">Email</label>
+              <input class="field__control" type="email" id="author-email" name="email" required autocomplete="email">
+            </div>
+            <div class="choice">
+              <input class="choice__input" type="checkbox" id="author-consent" name="consent" required>
+              <label class="choice__label" for="author-consent">I agree that my suggestion can be published</label>
+            </div>
           </fieldset>
-          <button type="submit">Send suggestion</button>
+          <button class="button" type="submit">Send suggestion</button>
         </form>
       </section>
     </main>
