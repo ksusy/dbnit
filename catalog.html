@@ -28,90 +28,74 @@
       <p>Modules are rules, skills, AI checks and packs that you install into your AI coding tool.</p>
       <section class="page-section">
         <h2>Modules</h2>
-        <article>
-          <h3>pk-missing</h3>
-          <p>Finds tables that have no primary key.</p>
-          <dl>
-            <dt>Kind</dt>
-            <dd>RULE</dd>
-            <dt>Category</dt>
-            <dd>Keys &amp; relations</dd>
-            <dt>Platforms</dt>
-            <dd>Claude Code, Codex, Cursor, GitHub Copilot, Antigravity</dd>
-            <dt>Plan</dt>
-            <dd>Free</dd>
-          </dl>
-        </article>
-        <article>
-          <h3>fk-without-index</h3>
-          <p>Finds foreign key columns that have no index, which makes joins and deletes slow.</p>
-          <dl>
-            <dt>Kind</dt>
-            <dd>RULE</dd>
-            <dt>Category</dt>
-            <dd>Indexes</dd>
-            <dt>Platforms</dt>
-            <dd>Claude Code, Codex, Cursor, GitHub Copilot, Antigravity</dd>
-            <dt>Plan</dt>
-            <dd>Free</dd>
-          </dl>
-        </article>
-        <article>
-          <h3>updated-at-trigger</h3>
-          <p>Adds a trigger that keeps the updated_at column current on every row change.</p>
-          <dl>
-            <dt>Kind</dt>
-            <dd>SKILL</dd>
-            <dt>Category</dt>
-            <dd>Triggers &amp; timestamps</dd>
-            <dt>Platforms</dt>
-            <dd>Claude Code, Codex, Cursor</dd>
-            <dt>Plan</dt>
-            <dd>Free</dd>
-          </dl>
-        </article>
-        <article>
-          <h3>snake-case-names</h3>
-          <p>Checks that tables and columns use lowercase snake_case names.</p>
-          <dl>
-            <dt>Kind</dt>
-            <dd>RULE</dd>
-            <dt>Category</dt>
-            <dd>Naming</dd>
-            <dt>Platforms</dt>
-            <dd>Claude Code, Codex, Cursor, GitHub Copilot, Antigravity</dd>
-            <dt>Plan</dt>
-            <dd>Free</dd>
-          </dl>
-        </article>
-        <article>
-          <h3>schema-review-ai</h3>
-          <p>An AI check that reads the whole schema and points out business logic problems.</p>
-          <dl>
-            <dt>Kind</dt>
-            <dd>AI</dd>
-            <dt>Category</dt>
-            <dd>Business logic</dd>
-            <dt>Platforms</dt>
-            <dd>Claude Code, Cursor, Antigravity</dd>
-            <dt>Plan</dt>
-            <dd>VIP</dd>
-          </dl>
-        </article>
-        <article>
-          <h3>starter-pack</h3>
-          <p>A bundle with the basic rules and skills from every category.</p>
-          <dl>
-            <dt>Kind</dt>
-            <dd>PACK</dd>
-            <dt>Category</dt>
-            <dd>Packs</dd>
-            <dt>Platforms</dt>
-            <dd>Claude Code, Codex, Cursor, GitHub Copilot, Antigravity</dd>
-            <dt>Plan</dt>
-            <dd>Free</dd>
-          </dl>
-        </article>
+        <div class="card-grid">
+          <article class="card">
+            <header class="card__header">
+              <h3 class="card__title">pk-missing</h3>
+              <span class="card__kind">Rule</span>
+            </header>
+            <p class="card__text">Finds tables that have no primary key.</p>
+            <footer class="card__footer">
+              <span class="card__plan">Free</span>
+              <a class="card__action" href="platforms.html">Install<span class="visually-hidden"> pk-missing</span></a>
+            </footer>
+          </article>
+          <article class="card">
+            <header class="card__header">
+              <h3 class="card__title">fk-without-index</h3>
+              <span class="card__kind">Rule</span>
+            </header>
+            <p class="card__text">Finds foreign key columns that have no index, which makes joins and deletes slow.</p>
+            <footer class="card__footer">
+              <span class="card__plan">Free</span>
+              <a class="card__action" href="platforms.html">Install<span class="visually-hidden"> fk-without-index</span></a>
+            </footer>
+          </article>
+          <article class="card">
+            <header class="card__header">
+              <h3 class="card__title">updated-at-trigger</h3>
+              <span class="card__kind">Skill</span>
+            </header>
+            <p class="card__text">Adds a trigger that keeps the updated_at column current on every row change.</p>
+            <footer class="card__footer">
+              <span class="card__plan">Free</span>
+              <a class="card__action" href="platforms.html">Install<span class="visually-hidden"> updated-at-trigger</span></a>
+            </footer>
+          </article>
+          <article class="card">
+            <header class="card__header">
+              <h3 class="card__title">snake-case-names</h3>
+              <span class="card__kind">Rule</span>
+            </header>
+            <p class="card__text">Checks that tables and columns use lowercase snake_case names.</p>
+            <footer class="card__footer">
+              <span class="card__plan">Free</span>
+              <a class="card__action" href="platforms.html">Install<span class="visually-hidden"> snake-case-names</span></a>
+            </footer>
+          </article>
+          <article class="card">
+            <header class="card__header">
+              <h3 class="card__title">schema-review-ai</h3>
+              <span class="card__kind">AI</span>
+            </header>
+            <p class="card__text">An AI check that reads the whole schema and points out business logic problems.</p>
+            <footer class="card__footer">
+              <span class="card__plan card__plan--vip">VIP</span>
+              <a class="card__action" href="platforms.html">Install<span class="visually-hidden"> schema-review-ai</span></a>
+            </footer>
+          </article>
+          <article class="card">
+            <header class="card__header">
+              <h3 class="card__title">starter-pack</h3>
+              <span class="card__kind">Pack</span>
+            </header>
+            <p class="card__text">A bundle with the basic rules and skills from every category.</p>
+            <footer class="card__footer">
+              <span class="card__plan">Free</span>
+              <a class="card__action" href="platforms.html">Install<span class="visually-hidden"> starter-pack</span></a>
+            </footer>
+          </article>
+        </div>
       </section>
       <section class="page-section">
         <h2>Suggest a module</h2>
