@@ -6,23 +6,27 @@
     <title>Module catalog — dbnit</title>
     <meta name="description" content="Browse dbnit modules: rules, skills, AI checks and packs you install into your AI coding tool, and suggest a new one.">
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;family=Manrope:wght@400;600;800&amp;display=swap">
+    <link rel="stylesheet" href="css/styles.css">
   </head>
-  <body>
-    <a href="#main">Skip to main content</a>
-    <header>
-      <a href="index.html"><img src="img/logo.svg" alt="dbnit home" width="120" height="32"></a>
+  <body class="page">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <a class="site-header__logo" href="index.html"><img src="img/logo.svg" alt="dbnit home" width="120" height="32"></a>
       <nav aria-label="Main">
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="catalog.html" aria-current="page">Catalog</a></li>
-          <li><a href="platforms.html">Platforms</a></li>
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html">Home</a></li>
+          <li><a class="site-nav__link" href="catalog.html" aria-current="page">Catalog</a></li>
+          <li><a class="site-nav__link" href="platforms.html">Platforms</a></li>
         </ul>
       </nav>
     </header>
-    <main id="main">
+    <main class="site-main" id="main">
       <h1>Module catalog</h1>
       <p>Modules are rules, skills, AI checks and packs that you install into your AI coding tool.</p>
-      <section>
+      <section class="page-section">
         <h2>Modules</h2>
         <article>
           <h3>pk-missing</h3>
@@ -109,7 +113,7 @@
           </dl>
         </article>
       </section>
-      <section>
+      <section class="page-section">
         <h2>Suggest a module</h2>
         <p>Know a check that is missing? Send it to us. All fields are required unless marked optional.</p>
         <form method="get">
@@ -123,10 +127,10 @@
               <label for="module-kind">Kind</label>
               <select id="module-kind" name="kind" required>
                 <option value="">Choose a kind</option>
-                <option value="RULE">RULE</option>
-                <option value="SKILL">SKILL</option>
+                <option value="RULE">Rule</option>
+                <option value="SKILL">Skill</option>
                 <option value="AI">AI</option>
-                <option value="PACK">PACK</option>
+                <option value="PACK">Pack</option>
               </select>
             </p>
             <fieldset>
@@ -190,9 +194,22 @@
         </form>
       </section>
     </main>
-    <footer>
-      <p>© 2026 dbnit · MIT License</p>
-      <p><a href="https://github.com/ksusy/dbnit">Source on GitHub</a></p>
+    <aside class="sidebar" aria-labelledby="sidebar-title">
+      <h2 class="sidebar__title" id="sidebar-title">Categories</h2>
+      <ul class="sidebar__list">
+        <li class="sidebar__item">Structure <span class="sidebar__count">0</span></li>
+        <li class="sidebar__item">Keys &amp; relations <span class="sidebar__count">1</span></li>
+        <li class="sidebar__item">Indexes <span class="sidebar__count">1</span></li>
+        <li class="sidebar__item">Triggers &amp; timestamps <span class="sidebar__count">1</span></li>
+        <li class="sidebar__item">Constraints <span class="sidebar__count">0</span></li>
+        <li class="sidebar__item">Naming <span class="sidebar__count">1</span></li>
+        <li class="sidebar__item">Business logic <span class="sidebar__count">1</span></li>
+        <li class="sidebar__item">Packs <span class="sidebar__count">1</span></li>
+      </ul>
+    </aside>
+    <footer class="site-footer">
+      <p class="site-footer__text">© 2026 dbnit · MIT License</p>
+      <p class="site-footer__text"><a href="https://github.com/ksusy/dbnit">Source on GitHub</a></p>
     </footer>
   </body>
 </html>
