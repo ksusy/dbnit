@@ -1,38 +1,3 @@
-/* ===== Tokens (lab 4 moves these to tokens.css) ===== */
-:root {
-  --color-bg: #f7f7f8;
-  --color-surface: #ffffff;
-  --color-head: #f1f2f4;
-  --color-line: #dcdfe4;
-  --color-ink: #14171c;
-  --color-muted: #535a66;
-  --color-accent: #a9541b;
-  --color-on-accent: #ffffff;
-  --color-error: #b42318;
-
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-
-  --radius-card: 0.625rem;
-  --radius-control: 0.5rem;
-  --radius-pill: 999px;
-
-  --font-text: "Manrope", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-
-  --text-sm: 0.8125rem;
-  --text-md: 1rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.5625rem;
-  --text-2xl: 1.953rem;
-
-  --control-height: 2.75rem;
-}
-
 /* ===== Base ===== */
 *,
 *::before,
@@ -43,7 +8,7 @@
 body {
   margin: 0;
   background: var(--color-bg);
-  color: var(--color-ink);
+  color: var(--color-text);
   font-family: var(--font-text);
   font-size: var(--text-md);
   line-height: 1.55;
@@ -107,7 +72,7 @@ figure {
 }
 
 figcaption {
-  color: var(--color-muted);
+  color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
 
@@ -137,7 +102,7 @@ code {
   align-self: start;
   padding: var(--space-4);
   background: var(--color-surface);
-  border: 1px solid var(--color-line);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
 }
 
@@ -148,8 +113,8 @@ code {
   justify-content: space-between;
   gap: var(--space-2) var(--space-5);
   padding: var(--space-4) 0;
-  border-top: 1px solid var(--color-line);
-  color: var(--color-muted);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
 }
 
 .site-footer__text {
@@ -191,7 +156,7 @@ code {
   justify-content: space-between;
   gap: var(--space-2) var(--space-5);
   padding: var(--space-2) 0;
-  border-bottom: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .site-header__logo {
@@ -215,7 +180,7 @@ code {
   align-items: center;
   min-height: var(--control-height);
   padding: 0 var(--space-3);
-  color: var(--color-ink);
+  color: var(--color-text);
   font-weight: 600;
   text-decoration: none;
 }
@@ -241,7 +206,7 @@ code {
   display: flex;
   flex-direction: column;
   background: var(--color-surface);
-  border: 1px solid var(--color-line);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   overflow: hidden;
 }
@@ -252,8 +217,8 @@ code {
   justify-content: space-between;
   gap: var(--space-2);
   padding: var(--space-3) var(--space-4);
-  background: var(--color-head);
-  border-bottom: 1px solid var(--color-line);
+  background: var(--color-surface-alt);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .card__title {
@@ -269,10 +234,10 @@ code {
 .card__kind {
   flex-shrink: 0;
   padding: 0 var(--space-3);
-  border: 1px solid var(--color-line);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
   background: var(--color-surface);
-  color: var(--color-muted);
+  color: var(--color-text-muted);
   font-size: var(--text-sm);
   font-weight: 600;
 }
@@ -293,7 +258,7 @@ code {
 }
 
 .card__plan {
-  color: var(--color-muted);
+  color: var(--color-text-muted);
   font-size: var(--text-sm);
   font-weight: 600;
 }
@@ -321,8 +286,8 @@ code {
 }
 
 .card__action:active {
-  background: var(--color-ink);
-  border-color: var(--color-ink);
+  background: var(--color-text);
+  border-color: var(--color-text);
   color: var(--color-on-accent);
 }
 
@@ -355,7 +320,7 @@ code {
   margin: 0;
   padding: var(--space-4);
   background: var(--color-surface);
-  border: 1px solid var(--color-line);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
 }
 
@@ -375,15 +340,15 @@ code {
   font-weight: 600;
 }
 
-/* Border uses the muted color: the light line color is too faint for a control */
+/* Darker border than cards: the light one is too faint for a control */
 .field__control {
   width: 100%;
   min-height: var(--control-height);
   padding: var(--space-2) var(--space-3);
   background: var(--color-surface);
-  border: 1px solid var(--color-muted);
+  border: 1px solid var(--color-border-control);
   border-radius: var(--radius-control);
-  color: var(--color-ink);
+  color: var(--color-text);
   font: inherit;
 }
 
@@ -416,7 +381,7 @@ code {
 
 .field__hint {
   margin: 0;
-  color: var(--color-muted);
+  color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
 
@@ -479,7 +444,7 @@ code {
 
 .table__caption {
   padding: var(--space-2) 0;
-  color: var(--color-muted);
+  color: var(--color-text-muted);
   font-size: var(--text-sm);
   font-weight: 600;
   text-align: left;
@@ -487,12 +452,12 @@ code {
 
 .table__cell {
   padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-line);
+  border: 1px solid var(--color-border);
   text-align: left;
 }
 
 .table__cell--head {
-  background: var(--color-head);
+  background: var(--color-surface-alt);
 }
 
 /* ===== Sidebar ===== */
@@ -514,7 +479,7 @@ code {
 }
 
 .sidebar__count {
-  color: var(--color-muted);
+  color: var(--color-text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-sm);
 }
