@@ -11,21 +11,21 @@ body {
   color: var(--color-text);
   font-family: var(--font-text);
   font-size: var(--text-md);
-  line-height: 1.55;
+  line-height: var(--leading-body);
 }
 
 /* Page layout: grid with named areas, on <body class="page"> */
 .page {
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 16rem;
+  grid-template-columns: minmax(0, 1fr) var(--size-sidebar);
   grid-template-rows: auto 1fr auto;
   grid-template-areas:
     "header header"
     "main sidebar"
     "footer footer";
   gap: var(--space-5);
-  max-width: 75rem;
+  max-width: var(--size-page);
   min-height: 100vh;
   padding: 0 var(--space-4);
 }
@@ -34,9 +34,9 @@ h1,
 h2,
 h3 {
   margin: 0 0 var(--space-3);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
 }
 
 h1 {
@@ -52,7 +52,7 @@ h3 {
 }
 
 p {
-  max-width: 70ch;
+  max-width: var(--measure);
   margin: 0 0 var(--space-3);
 }
 
@@ -78,18 +78,18 @@ figcaption {
 
 a {
   color: var(--color-accent);
-  text-underline-offset: 0.2em;
+  text-underline-offset: var(--underline-offset);
 }
 
 code {
   font-family: var(--font-mono);
-  font-size: 0.9em;
+  font-size: var(--text-code);
 }
 
 /* One focus look for everything that can be focused */
 :focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--color-accent);
+  outline-offset: var(--focus-width);
 }
 
 /* ===== Page layout: Grid with named areas ===== */
@@ -102,7 +102,7 @@ code {
   align-self: start;
   padding: var(--space-4);
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-card);
 }
 
@@ -113,7 +113,7 @@ code {
   justify-content: space-between;
   gap: var(--space-2) var(--space-5);
   padding: var(--space-4) 0;
-  border-top: 1px solid var(--color-border);
+  border-top: var(--border-width) solid var(--color-border);
   color: var(--color-text-muted);
 }
 
@@ -156,7 +156,7 @@ code {
   justify-content: space-between;
   gap: var(--space-2) var(--space-5);
   padding: var(--space-2) 0;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: var(--border-width) solid var(--color-border);
 }
 
 .site-header__logo {
@@ -181,7 +181,7 @@ code {
   min-height: var(--control-height);
   padding: 0 var(--space-3);
   color: var(--color-text);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   text-decoration: none;
 }
 
@@ -191,14 +191,14 @@ code {
 
 /* Current page: bold + bar, so it is not color only */
 .site-nav__link[aria-current="page"] {
-  font-weight: 800;
-  box-shadow: inset 0 -3px 0 var(--color-accent);
+  font-weight: var(--font-weight-bold);
+  box-shadow: var(--shadow-current);
 }
 
 /* ===== Cards: Grid of cards, Flexbox inside each card ===== */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(var(--size-card-min), 1fr));
   gap: var(--space-4);
 }
 
@@ -206,7 +206,7 @@ code {
   display: flex;
   flex-direction: column;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-card);
   overflow: hidden;
 }
@@ -218,15 +218,15 @@ code {
   gap: var(--space-2);
   padding: var(--space-3) var(--space-4);
   background: var(--color-surface-alt);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: var(--border-width) solid var(--color-border);
 }
 
 .card__title {
   margin: 0;
   font-family: var(--font-mono);
   font-size: var(--text-md);
-  font-weight: 500;
-  letter-spacing: 0;
+  font-weight: var(--font-weight-medium);
+  letter-spacing: normal;
   overflow-wrap: anywhere;
 }
 
@@ -234,12 +234,12 @@ code {
 .card__kind {
   flex-shrink: 0;
   padding: 0 var(--space-3);
-  border: 1px solid var(--color-border);
+  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-pill);
   background: var(--color-surface);
   color: var(--color-text-muted);
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .card__text {
@@ -260,12 +260,12 @@ code {
 .card__plan {
   color: var(--color-text-muted);
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .card__plan--vip {
   color: var(--color-accent);
-  font-weight: 800;
+  font-weight: var(--font-weight-bold);
 }
 
 .card__action {
@@ -273,10 +273,10 @@ code {
   align-items: center;
   min-height: var(--control-height);
   padding: 0 var(--space-4);
-  border: 1px solid var(--color-accent);
+  border: var(--border-width) solid var(--color-accent);
   border-radius: var(--radius-control);
   color: var(--color-accent);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   text-decoration: none;
 }
 
@@ -309,7 +309,7 @@ code {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
-  max-width: 40rem;
+  max-width: var(--size-form);
 }
 
 .form__group {
@@ -320,13 +320,13 @@ code {
   margin: 0;
   padding: var(--space-4);
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-card);
 }
 
 .form__legend {
   padding: 0 var(--space-2);
-  font-weight: 800;
+  font-weight: var(--font-weight-bold);
 }
 
 /* Label above the control */
@@ -337,7 +337,7 @@ code {
 }
 
 .field__label {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 /* Darker border than cards: the light one is too faint for a control */
@@ -346,7 +346,7 @@ code {
   min-height: var(--control-height);
   padding: var(--space-2) var(--space-3);
   background: var(--color-surface);
-  border: 1px solid var(--color-border-control);
+  border: var(--border-width) solid var(--color-border-control);
   border-radius: var(--radius-control);
   color: var(--color-text);
   font: inherit;
@@ -362,17 +362,17 @@ code {
 .field__control:user-invalid {
   border-color: var(--color-error);
   border-style: dashed;
-  box-shadow: 0 0 0 1px var(--color-error);
+  box-shadow: var(--shadow-error);
 }
 
 .choice__input:user-invalid {
-  outline: 2px dashed var(--color-error);
-  outline-offset: 2px;
+  outline: var(--focus-width) dashed var(--color-error);
+  outline-offset: var(--focus-width);
 }
 
 /* Keyboard focus wins over the error mark, so focus stays visible */
 .choice__input:user-invalid:focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: var(--focus-width) solid var(--color-accent);
 }
 
 .field__control--area {
@@ -400,8 +400,8 @@ code {
 
 .choice__input {
   flex-shrink: 0;
-  width: 1.5rem;
-  height: 1.5rem;
+  width: var(--size-check);
+  height: var(--size-check);
   margin: 0;
   accent-color: var(--color-accent);
 }
@@ -415,20 +415,20 @@ code {
   min-height: var(--control-height);
   padding: 0 var(--space-5);
   background: var(--color-accent);
-  border: 1px solid var(--color-accent);
+  border: var(--border-width) solid var(--color-accent);
   border-radius: var(--radius-control);
   color: var(--color-on-accent);
   font: inherit;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
 }
 
 .button:hover {
-  filter: brightness(0.9);
+  filter: brightness(var(--brightness-hover));
 }
 
 .button:active {
-  filter: brightness(0.8);
+  filter: brightness(var(--brightness-active));
 }
 
 /* ===== Plans table ===== */
@@ -446,13 +446,13 @@ code {
   padding: var(--space-2) 0;
   color: var(--color-text-muted);
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   text-align: left;
 }
 
 .table__cell {
   padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--color-border);
+  border: var(--border-width) solid var(--color-border);
   text-align: left;
 }
 
