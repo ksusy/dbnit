@@ -14,16 +14,17 @@ body {
   line-height: var(--leading-body);
 }
 
-/* Page layout: grid with named areas, on <body class="page"> */
+/* Page layout: grid with named areas, on <body class="page">. Base = one column. */
 .page {
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--size-sidebar);
-  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto auto;
   grid-template-areas:
-    "header header"
-    "main sidebar"
-    "footer footer";
+    "header"
+    "main"
+    "sidebar"
+    "footer";
   gap: var(--space-5);
   max-width: var(--size-page);
   min-height: 100vh;
@@ -54,6 +55,10 @@ h3 {
 p {
   max-width: var(--measure);
   margin: 0 0 var(--space-3);
+}
+
+li {
+  max-width: var(--measure);
 }
 
 ul,
@@ -198,7 +203,7 @@ code {
 /* ===== Cards: Grid of cards, Flexbox inside each card ===== */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(var(--size-card-min), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--size-card-min), 100%), 1fr));
   gap: var(--space-4);
 }
 
@@ -387,7 +392,7 @@ code {
 
 .choices {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-1) var(--space-4);
 }
 
@@ -484,19 +489,18 @@ code {
   font-size: var(--text-sm);
 }
 
-/* ===== Narrow screens: stack the areas (lab 4 makes this mobile-first) ===== */
-@media (max-width: 48rem) {
+/* ===== Wider screens: sidebar next to main, choices in two columns ===== */
+@media (min-width: 48rem) {
   .page {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr auto auto;
+    grid-template-columns: minmax(0, 1fr) var(--size-sidebar);
+    grid-template-rows: auto 1fr auto;
     grid-template-areas:
-      "header"
-      "main"
-      "sidebar"
-      "footer";
+      "header header"
+      "main sidebar"
+      "footer footer";
   }
 
   .choices {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
