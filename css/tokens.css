@@ -78,5 +78,6 @@
     --color-text-muted: hsl(218 11.1% 66.5%);
     --color-accent: hsl(28.5 79.7% 71%);
     --color-on-accent: hsl(36 62.5% 6.3%);
+    --color-error: hsl(4 92.5% 68.8%);
   }
 }
