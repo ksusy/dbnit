@@ -1,5 +1,8 @@
 /* Design tokens: every value the components use. Names say the purpose, not the look. */
 :root {
+  /* Native controls and scrollbars follow the theme too */
+  color-scheme: light dark;
+
   /* Colors (HSL) */
   --color-bg: hsl(240 6.7% 97.1%);
   --color-surface: hsl(0 0% 100%);
@@ -61,4 +64,19 @@
   --shadow-error: 0 0 0 1px var(--color-error);
   --brightness-hover: 0.9;
   --brightness-active: 0.8;
+}
+
+/* Dark theme: only the colors change, every component keeps its tokens */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: hsl(220 16.7% 7.1%);
+    --color-surface: hsl(222 18.5% 10.6%);
+    --color-surface-alt: hsl(220 18.2% 12.9%);
+    --color-border: hsl(220 16.1% 18.2%);
+    --color-border-control: hsl(218 11.1% 66.5%);
+    --color-text: hsl(220 18.8% 93.7%);
+    --color-text-muted: hsl(218 11.1% 66.5%);
+    --color-accent: hsl(28.5 79.7% 71%);
+    --color-on-accent: hsl(36 62.5% 6.3%);
+  }
 }

@@ -1,16 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" width="480" height="240">
   <title>Schema check: table users has no primary key, with a suggested fix</title>
-  <g font-family="system-ui, sans-serif" font-size="16" fill="#222">
-    <rect x="20" y="20" width="200" height="136" fill="none" stroke="#222" stroke-width="2"/>
-    <rect x="20" y="20" width="200" height="30" fill="#222"/>
-    <text x="32" y="41" fill="#fff" font-weight="700">users</text>
+  <!-- Images cannot read page tokens, so the colors are repeated here. -->
+  <style>
+    svg { color: #14171c; }
+    @media (prefers-color-scheme: dark) { svg { color: #eceef2; } }
+    .on-bar { fill: #fff; }
+    @media (prefers-color-scheme: dark) { .on-bar { fill: #0f1115; } }
+  </style>
+  <g font-family="system-ui, sans-serif" font-size="16" fill="currentColor">
+    <rect x="20" y="20" width="200" height="136" fill="none" stroke="currentColor" stroke-width="2"/>
+    <rect x="20" y="20" width="200" height="30" fill="currentColor"/>
+    <text class="on-bar" x="32" y="41" font-weight="700">users</text>
     <text x="32" y="76">id</text>
     <text x="32" y="102">email</text>
     <text x="32" y="128">name</text>
-    <path d="M260 30l22 40h-44z" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M260 30l22 40h-44z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
     <text x="260" y="62" text-anchor="middle" font-weight="700">!</text>
     <text x="296" y="56" font-weight="700">No primary key</text>
-    <rect x="20" y="170" width="440" height="50" fill="none" stroke="#222" stroke-width="2"/>
+    <rect x="20" y="170" width="440" height="50" fill="none" stroke="currentColor" stroke-width="2"/>
     <text x="32" y="200" font-family="ui-monospace, monospace" font-size="15">ALTER TABLE users ADD PRIMARY KEY (id);</text>
   </g>
 </svg>
