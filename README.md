@@ -68,7 +68,13 @@ cd dbnit
 git config commit.template .gitmessage
 ```
 
-Open `index.html` in a browser. No install is needed yet. The last command turns on the commit message template.
+Start a local server, then open <http://localhost:8000/>:
+
+```sh
+python -m http.server 8000
+```
+
+The catalog loads `data/modules.json` with `fetch`, which does not work from `file://`, so a server is needed. No install is needed. The `git config` line turns on the commit message template.
 
 ## Publishing
 

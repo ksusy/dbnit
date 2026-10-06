@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;family=Manrope:wght@400;600;800&amp;display=swap">
     <link rel="stylesheet" href="css/tokens.css">
     <link rel="stylesheet" href="css/styles.css">
+    <script src="js/app.js" defer></script>
   </head>
   <body class="page">
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -29,74 +30,23 @@
       <p>Modules are rules, skills, AI checks and packs that you install into your AI coding tool.</p>
       <section class="page-section">
         <h2>Modules</h2>
-        <div class="card-grid">
+        <p class="status" role="status" tabindex="-1"></p>
+        <button class="button status__retry" type="button" hidden>Retry</button>
+        <noscript><p>The catalog needs JavaScript.</p></noscript>
+        <div class="card-grid"></div>
+        <template class="card-template">
           <article class="card">
             <header class="card__header">
-              <h3 class="card__title">pk-missing</h3>
-              <span class="card__kind">Rule</span>
+              <h3 class="card__title"></h3>
+              <span class="card__kind"></span>
             </header>
-            <p class="card__text">Finds tables that have no primary key.</p>
+            <p class="card__text"></p>
             <footer class="card__footer">
-              <span class="card__plan">Free</span>
-              <a class="card__action" href="platforms.html">Install<span class="visually-hidden"> pk-missing</span></a>
+              <span class="card__plan"></span>
+              <a class="card__action" href="platforms.html">Install<span class="visually-hidden"></span></a>
             </footer>
           </article>
-          <article class="card">
-            <header class="card__header">
-              <h3 class="card__title">fk-without-index</h3>
-              <span class="card__kind">Rule</span>
-            </header>
-            <p class="card__text">Finds foreign key columns that have no index, which makes joins and deletes slow.</p>
-            <footer class="card__footer">
-              <span class="card__plan">Free</span>
-              <a class="card__action" href="platforms.html">Install<span class="visually-hidden"> fk-without-index</span></a>
-            </footer>
-          </article>
-          <article class="card">
-            <header class="card__header">
-              <h3 class="card__title">updated-at-trigger</h3>
-              <span class="card__kind">Skill</span>
-            </header>
-            <p class="card__text">Adds a trigger that keeps the updated_at column current on every row change.</p>
-            <footer class="card__footer">
-              <span class="card__plan">Free</span>
-              <a class="card__action" href="platforms.html">Install<span class="visually-hidden"> updated-at-trigger</span></a>
-            </footer>
-          </article>
-          <article class="card">
-            <header class="card__header">
-              <h3 class="card__title">snake-case-names</h3>
-              <span class="card__kind">Rule</span>
-            </header>
-            <p class="card__text">Checks that tables and columns use lowercase snake_case names.</p>
-            <footer class="card__footer">
-              <span class="card__plan">Free</span>
-              <a class="card__action" href="platforms.html">Install<span class="visually-hidden"> snake-case-names</span></a>
-            </footer>
-          </article>
-          <article class="card">
-            <header class="card__header">
-              <h3 class="card__title">schema-review-ai</h3>
-              <span class="card__kind">AI</span>
-            </header>
-            <p class="card__text">An AI check that reads the whole schema and points out business logic problems.</p>
-            <footer class="card__footer">
-              <span class="card__plan card__plan--vip">VIP</span>
-              <a class="card__action" href="platforms.html">Install<span class="visually-hidden"> schema-review-ai</span></a>
-            </footer>
-          </article>
-          <article class="card">
-            <header class="card__header">
-              <h3 class="card__title">starter-pack</h3>
-              <span class="card__kind">Pack</span>
-            </header>
-            <p class="card__text">A bundle with the basic rules and skills from every category.</p>
-            <footer class="card__footer">
-              <span class="card__plan">Free</span>
-              <a class="card__action" href="platforms.html">Install<span class="visually-hidden"> starter-pack</span></a>
-            </footer>
-          </article>
-        </div>
+        </template>
       </section>
       <section class="page-section">
         <h2>Suggest a module</h2>
@@ -184,14 +134,14 @@
     <aside class="sidebar" aria-labelledby="sidebar-title">
       <h2 class="sidebar__title" id="sidebar-title">Categories</h2>
       <ul class="sidebar__list">
-        <li class="sidebar__item">Structure <span class="sidebar__count">0</span></li>
-        <li class="sidebar__item">Keys &amp; relations <span class="sidebar__count">1</span></li>
-        <li class="sidebar__item">Indexes <span class="sidebar__count">1</span></li>
-        <li class="sidebar__item">Triggers &amp; timestamps <span class="sidebar__count">1</span></li>
-        <li class="sidebar__item">Constraints <span class="sidebar__count">0</span></li>
-        <li class="sidebar__item">Naming <span class="sidebar__count">1</span></li>
-        <li class="sidebar__item">Business logic <span class="sidebar__count">1</span></li>
-        <li class="sidebar__item">Packs <span class="sidebar__count">1</span></li>
+        <li class="sidebar__item">Structure <span class="sidebar__count" data-category="structure"></span></li>
+        <li class="sidebar__item">Keys &amp; relations <span class="sidebar__count" data-category="keys-relations"></span></li>
+        <li class="sidebar__item">Indexes <span class="sidebar__count" data-category="indexes"></span></li>
+        <li class="sidebar__item">Triggers &amp; timestamps <span class="sidebar__count" data-category="triggers-timestamps"></span></li>
+        <li class="sidebar__item">Constraints <span class="sidebar__count" data-category="constraints"></span></li>
+        <li class="sidebar__item">Naming <span class="sidebar__count" data-category="naming"></span></li>
+        <li class="sidebar__item">Business logic <span class="sidebar__count" data-category="business-logic"></span></li>
+        <li class="sidebar__item">Packs <span class="sidebar__count" data-category="packs"></span></li>
       </ul>
     </aside>
     <footer class="site-footer">
