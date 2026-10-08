@@ -8,6 +8,7 @@ const grid = document.querySelector(".card-grid");
 const cardTemplate = document.querySelector(".card-template");
 const statusText = document.querySelector(".status");
 const retryButton = document.querySelector(".status__retry");
+const filterForm = document.querySelector(".filters");
 
 let allModules = [];
 
@@ -36,10 +37,26 @@ function createCard(item) {
 function renderModules(list) {
   grid.replaceChildren(...list.map(createCard));
   if (list.length === 0) {
-    statusText.textContent = "No modules found.";
+    statusText.textContent = "Nothing found. Try another search or filter.";
   } else {
     statusText.textContent = "Showing " + list.length + " of " + allModules.length + " modules";
   }
+}
+
+function matchesFilters(item, text, category, kind) {
+  const haystack = (item.slug + " " + item.summary).toLowerCase();
+  return (
+    haystack.includes(text) &&
+    (category === "" || item.category === category) &&
+    (kind === "" || item.kind === kind)
+  );
+}
+
+function applyFilters() {
+  const text = filterForm.elements.q.value.trim().toLowerCase();
+  const category = filterForm.elements.cat.value;
+  const kind = filterForm.elements.kind.value;
+  renderModules(allModules.filter((item) => matchesFilters(item, text, category, kind)));
 }
 
 function showError() {
@@ -64,7 +81,11 @@ async function start() {
     return;
   }
   showCategoryCounts();
-  renderModules(allModules);
+  // No data yet: typing must not replace the loading/error message
+  for (const control of filterForm.elements) {
+    control.disabled = false;
+  }
+  applyFilters();
 }
 
 // Focus goes to the status line first: the Retry button is about to be hidden
@@ -72,5 +93,9 @@ retryButton.addEventListener("click", () => {
   statusText.focus();
   start();
 });
+// "input" fires for typing and for select changes, so the list updates live
+filterForm.addEventListener("input", applyFilters);
+// Enter in the search box must not reload the page
+filterForm.addEventListener("submit", (event) => event.preventDefault());
 
 start();

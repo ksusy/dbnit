@@ -30,6 +30,36 @@
       <p>Modules are rules, skills, AI checks and packs that you install into your AI coding tool.</p>
       <section class="page-section">
         <h2>Modules</h2>
+        <form class="filters" role="search" aria-label="Filter modules">
+          <div class="field">
+            <label class="field__label" for="filter-q">Search</label>
+            <input class="field__control" type="search" id="filter-q" name="q" disabled autocomplete="off">
+          </div>
+          <div class="field">
+            <label class="field__label" for="filter-cat">Category</label>
+            <select class="field__control" id="filter-cat" name="cat" disabled>
+              <option value="">All</option>
+              <option value="structure">Structure</option>
+              <option value="keys-relations">Keys &amp; relations</option>
+              <option value="indexes">Indexes</option>
+              <option value="triggers-timestamps">Triggers &amp; timestamps</option>
+              <option value="constraints">Constraints</option>
+              <option value="naming">Naming</option>
+              <option value="business-logic">Business logic</option>
+              <option value="packs">Packs</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field__label" for="filter-kind">Kind</label>
+            <select class="field__control" id="filter-kind" name="kind" disabled>
+              <option value="">All</option>
+              <option value="RULE">Rule</option>
+              <option value="SKILL">Skill</option>
+              <option value="AI">AI</option>
+              <option value="PACK">Pack</option>
+            </select>
+          </div>
+        </form>
         <p class="status" role="status" tabindex="-1"></p>
         <button class="button status__retry" type="button" hidden>Retry</button>
         <noscript><p>The catalog needs JavaScript.</p></noscript>
