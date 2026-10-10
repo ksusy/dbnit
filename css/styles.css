@@ -148,6 +148,16 @@ code {
   transform: none;
 }
 
+.schema-check {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Text on the dark header strip of the drawing: the opposite of the text color */
+.schema-check__on-bar {
+  fill: var(--color-surface);
+}
+
 .page-icon {
   display: block;
   margin-bottom: var(--space-3);
@@ -172,7 +182,16 @@ code {
 .site-header__logo {
   display: inline-flex;
   align-items: center;
+  color: var(--color-text);
   min-height: var(--control-height);
+}
+
+/* Nav and theme button stay together, so the button never drops onto its own row */
+.site-header__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .site-nav__list {
@@ -203,6 +222,36 @@ code {
 .site-nav__link[aria-current="page"] {
   font-weight: var(--font-weight-bold);
   box-shadow: var(--shadow-current);
+}
+
+/* Square icon button. Pressed = dark theme on: show the moon, otherwise the sun */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  padding: 0;
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.theme-toggle__icon {
+  width: var(--size-icon);
+  height: var(--size-icon);
+}
+
+.theme-toggle[aria-pressed="true"] .theme-toggle__sun,
+.theme-toggle[aria-pressed="false"] .theme-toggle__moon {
+  display: none;
 }
 
 /* ===== Cards: Grid of cards, Flexbox inside each card ===== */
