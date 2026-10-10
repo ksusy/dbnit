@@ -67,7 +67,7 @@
         <template class="card-template">
           <article class="card">
             <header class="card__header">
-              <h3 class="card__title"></h3>
+              <h3 class="card__title"><button class="card__open" type="button" aria-haspopup="dialog"></button></h3>
               <span class="card__kind"></span>
             </header>
             <p class="card__text"></p>
@@ -77,6 +77,27 @@
             </footer>
           </article>
         </template>
+        <dialog class="dialog" aria-labelledby="dialog-title">
+          <header class="card__header">
+            <h2 class="card__title" id="dialog-title"></h2>
+            <span class="card__kind"></span>
+          </header>
+          <div class="dialog__content">
+            <p class="dialog__text"></p>
+            <dl class="dialog__details">
+              <dt class="dialog__term">Category</dt>
+              <dd class="dialog__value dialog__category"></dd>
+              <dt class="dialog__term">Plan</dt>
+              <dd class="dialog__value dialog__plan"></dd>
+              <dt class="dialog__term">Platforms</dt>
+              <dd class="dialog__value dialog__platforms"></dd>
+            </dl>
+            <code class="command dialog__command"></code>
+            <form method="dialog">
+              <button class="button" type="submit">Close</button>
+            </form>
+          </div>
+        </dialog>
       </section>
       <section class="page-section">
         <h2>Suggest a module</h2>

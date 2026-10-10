@@ -235,6 +235,24 @@ code {
   overflow-wrap: anywhere;
 }
 
+/* The title is a button that opens the details, but it looks like plain title text */
+.card__open {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.card__open:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: var(--underline-offset);
+}
+
 /* The kind is written as text, the pill is only decoration */
 .card__kind {
   flex-shrink: 0;
@@ -302,6 +320,57 @@ code {
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
   margin-bottom: var(--space-4);
+}
+
+/* A shell command: scrolls or wraps instead of breaking the layout */
+.command {
+  display: block;
+  padding: var(--space-3);
+  background: var(--color-surface-alt);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-control);
+  overflow-wrap: anywhere;
+}
+
+/* ===== Details dialog: looks like a card, padding 0 so a click on the backdrop hits the dialog ===== */
+.dialog {
+  width: min(var(--size-dialog), calc(100% - var(--space-4) * 2));
+  padding: 0;
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  color: var(--color-text);
+}
+
+.dialog::backdrop {
+  background: var(--color-backdrop);
+}
+
+.dialog__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+
+.dialog__text {
+  margin: 0;
+}
+
+.dialog__details {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+}
+
+.dialog__term {
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-semibold);
+}
+
+.dialog__value {
+  margin: 0;
 }
 
 /* Status line: loading, count, error */

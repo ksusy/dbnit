@@ -15,6 +15,7 @@
   --color-accent: hsl(24 72.4% 38.4%);
   --color-on-accent: hsl(0 0% 100%);
   --color-error: hsl(4.2 76.5% 40%);
+  --color-backdrop: hsl(220 16.7% 9.4% / 0.5);
 
   /* Spacing */
   --space-1: 0.25rem;
@@ -56,6 +57,7 @@
   --size-card-min: 17.5rem;
   --size-sidebar: 16rem;
   --size-form: 40rem;
+  --size-dialog: 32rem;
   --size-page: 75rem;
   --focus-width: 2px;
 
@@ -79,5 +81,6 @@
     --color-accent: hsl(28.5 79.7% 71%);
     --color-on-accent: hsl(36 62.5% 6.3%);
     --color-error: hsl(4 92.5% 68.8%);
+    --color-backdrop: hsl(220 16.1% 4% / 0.7);
   }
 }
