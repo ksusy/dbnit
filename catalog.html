@@ -64,6 +64,12 @@
         <button class="button status__retry" type="button" hidden>Retry</button>
         <noscript><p>The catalog needs JavaScript.</p></noscript>
         <div class="card-grid"></div>
+        <section class="selection-bar" aria-label="Selected modules" hidden>
+          <p class="selection-bar__count"></p>
+          <code class="command selection-bar__command"></code>
+          <button class="button selection-bar__copy" type="button">Copy</button>
+          <span class="selection-bar__status" role="status"></span>
+        </section>
         <template class="card-template">
           <article class="card">
             <header class="card__header">
@@ -73,6 +79,10 @@
             <p class="card__text"></p>
             <footer class="card__footer">
               <span class="card__plan"></span>
+              <label class="card__select">
+                <input class="card__check" type="checkbox">
+                Select<span class="visually-hidden"></span>
+              </label>
               <a class="card__action" href="platforms.html">Install<span class="visually-hidden"></span></a>
             </footer>
           </article>

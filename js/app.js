@@ -17,10 +17,17 @@ const statusText = document.querySelector(".status");
 const retryButton = document.querySelector(".status__retry");
 const filterForm = document.querySelector(".filters");
 const dialog = document.querySelector(".dialog");
+const selectionBar = document.querySelector(".selection-bar");
+const selectionCount = document.querySelector(".selection-bar__count");
+const selectionCommand = document.querySelector(".selection-bar__command");
+const copyButton = document.querySelector(".selection-bar__copy");
+const copyStatus = document.querySelector(".selection-bar__status");
 
 let allModules = [];
 // The button that opened the dialog, so focus can go back to it
 let dialogOpener = null;
+// Slugs of the ticked cards; a Set keeps them when filters redraw the grid
+const selected = new Set();
 
 // shortcut: the JSON is trusted and not validated, a schema check comes with TypeScript in lab 6
 async function loadModules() {
@@ -42,6 +49,10 @@ function createCard(item) {
   const plan = card.querySelector(".card__plan");
   plan.textContent = PLAN_LABELS[item.plan];
   plan.classList.toggle("card__plan--vip", item.plan === "VIP");
+  const check = card.querySelector(".card__check");
+  check.value = item.slug;
+  check.checked = selected.has(item.slug);
+  card.querySelector(".card__select .visually-hidden").textContent = " " + item.slug;
   card.querySelector(".card__action .visually-hidden").textContent = " " + item.slug;
   return card;
 }
@@ -68,6 +79,22 @@ function openDetails(item, opener) {
   dialog.querySelector(".dialog__command").textContent = installCommand([item.slug]);
   dialogOpener = opener;
   dialog.showModal();
+}
+
+function showSelection() {
+  selectionBar.hidden = selected.size === 0;
+  selectionCount.textContent = selected.size + " selected";
+  selectionCommand.textContent = installCommand([...selected]);
+  copyStatus.textContent = "";
+}
+
+async function copyCommand() {
+  try {
+    await navigator.clipboard.writeText(selectionCommand.textContent);
+    copyStatus.textContent = "Copied";
+  } catch {
+    copyStatus.textContent = "Copy failed";
+  }
 }
 
 function renderModules(list) {
@@ -130,6 +157,16 @@ grid.addEventListener("click", (event) => {
   if (openButton) {
     const item = allModules.find((m) => m.slug === openButton.dataset.slug);
     openDetails(item, openButton);
+    return;
+  }
+  const check = event.target.closest(".card__check");
+  if (check) {
+    if (check.checked) {
+      selected.add(check.value);
+    } else {
+      selected.delete(check.value);
+    }
+    showSelection();
   }
 });
 
@@ -140,6 +177,8 @@ dialog.addEventListener("click", (event) => {
   }
 });
 dialog.addEventListener("close", () => dialogOpener.focus());
+
+copyButton.addEventListener("click", copyCommand);
 
 // Focus goes to the status line first: the Retry button is about to be hidden
 retryButton.addEventListener("click", () => {
