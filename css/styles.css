@@ -5,6 +5,11 @@
   box-sizing: border-box;
 }
 
+/* Focused elements scroll clear of the sticky selection bar (WCAG 2.4.11 focus not obscured) */
+html {
+  scroll-padding-bottom: var(--size-selection-bar);
+}
+
 body {
   margin: 0;
   background: var(--color-bg);
@@ -143,6 +148,16 @@ code {
   transform: none;
 }
 
+.schema-check {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Text on the dark header strip of the drawing: the opposite of the text color */
+.schema-check__on-bar {
+  fill: var(--color-surface);
+}
+
 .page-icon {
   display: block;
   margin-bottom: var(--space-3);
@@ -167,7 +182,16 @@ code {
 .site-header__logo {
   display: inline-flex;
   align-items: center;
+  color: var(--color-text);
   min-height: var(--control-height);
+}
+
+/* Nav and theme button stay together, so the button never drops onto its own row */
+.site-header__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
 }
 
 .site-nav__list {
@@ -198,6 +222,36 @@ code {
 .site-nav__link[aria-current="page"] {
   font-weight: var(--font-weight-bold);
   box-shadow: var(--shadow-current);
+}
+
+/* Square icon button. Pressed = dark theme on: show the moon, otherwise the sun */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  padding: 0;
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.theme-toggle__icon {
+  width: var(--size-icon);
+  height: var(--size-icon);
+}
+
+.theme-toggle[aria-pressed="true"] .theme-toggle__sun,
+.theme-toggle[aria-pressed="false"] .theme-toggle__moon {
+  display: none;
 }
 
 /* ===== Cards: Grid of cards, Flexbox inside each card ===== */
@@ -233,6 +287,24 @@ code {
   font-weight: var(--font-weight-medium);
   letter-spacing: normal;
   overflow-wrap: anywhere;
+}
+
+/* The title is a button that opens the details, but it looks like plain title text */
+.card__open {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.card__open:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: var(--underline-offset);
 }
 
 /* The kind is written as text, the pill is only decoration */
@@ -273,6 +345,23 @@ code {
   font-weight: var(--font-weight-bold);
 }
 
+.card__select {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.card__check {
+  flex-shrink: 0;
+  width: var(--size-check);
+  height: var(--size-check);
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
 .card__action {
   display: inline-flex;
   align-items: center;
@@ -294,6 +383,123 @@ code {
   background: var(--color-text);
   border-color: var(--color-text);
   color: var(--color-on-accent);
+}
+
+/* ===== Filter bar: one column on a phone, three columns from 48rem ===== */
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+/* A shell command: scrolls or wraps instead of breaking the layout */
+.command {
+  display: block;
+  padding: var(--space-3);
+  background: var(--color-surface-alt);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-control);
+  overflow-wrap: anywhere;
+}
+
+/* ===== Details dialog: looks like a card, padding 0 so a click on the backdrop hits the dialog ===== */
+.dialog {
+  width: min(var(--size-dialog), calc(100% - var(--space-4) * 2));
+  padding: 0;
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  color: var(--color-text);
+}
+
+.dialog::backdrop {
+  background: var(--color-backdrop);
+}
+
+.dialog__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+}
+
+.dialog__text {
+  margin: 0;
+}
+
+.dialog__details {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+}
+
+.dialog__term {
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-semibold);
+}
+
+.dialog__value {
+  margin: 0;
+}
+
+/* ===== Selection bar: sticks to the bottom of the screen while modules are selected ===== */
+/* Phone: count, status and Copy on one row, the command below it */
+.selection-bar {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "count status copy"
+    "command command command";
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-4);
+  padding: var(--space-3) 0;
+  background: var(--color-surface);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+/* display: grid above would beat the hidden attribute */
+.selection-bar[hidden] {
+  display: none;
+}
+
+.selection-bar__count {
+  grid-area: count;
+  margin: 0;
+  font-weight: var(--font-weight-bold);
+}
+
+/* One line only: a long command is cut with "…", Copy still copies all of it */
+.selection-bar__command {
+  grid-area: command;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.selection-bar__status {
+  grid-area: status;
+  color: var(--color-text-muted);
+}
+
+.selection-bar__copy {
+  grid-area: copy;
+}
+
+/* Status line: loading, count, error */
+.status {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-semibold);
+}
+
+.status__retry {
+  margin-bottom: var(--space-3);
 }
 
 /* Text for screen readers only */
@@ -358,6 +564,13 @@ code {
 }
 
 /* :focus, not :focus-visible, so a mouse-opened select also shows it */
+/* Disabled until the modules load: looks inactive, like the native disabled selects */
+.field__control:disabled {
+  background: var(--color-surface-alt);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
 .field__control:focus {
   border-color: var(--color-accent);
 }
@@ -479,6 +692,7 @@ code {
 .sidebar__item {
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
   gap: var(--space-3);
   padding: var(--space-1) 0;
 }
@@ -502,5 +716,14 @@ code {
 
   .choices {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .selection-bar {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    grid-template-areas: "count command status copy";
   }
 }
