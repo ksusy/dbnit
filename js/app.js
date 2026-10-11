@@ -115,6 +115,33 @@ function matchesFilters(item, text, category, kind) {
   );
 }
 
+// An unknown value in the URL (e.g. ?cat=foo) falls back to "All", the first option
+function setSelect(select, value) {
+  select.value = value;
+  if (select.selectedIndex === -1) {
+    select.selectedIndex = 0;
+  }
+}
+
+function readFiltersFromUrl() {
+  const params = new URLSearchParams(location.search);
+  filterForm.elements.q.value = params.get("q") ?? "";
+  setSelect(filterForm.elements.cat, params.get("cat") ?? "");
+  setSelect(filterForm.elements.kind, params.get("kind") ?? "");
+}
+
+// replaceState: typing must not fill the back button history. Empty filters are left out.
+function saveFiltersToUrl() {
+  const params = new URLSearchParams();
+  for (const [name, value] of new FormData(filterForm)) {
+    if (value.trim() !== "") {
+      params.set(name, value.trim());
+    }
+  }
+  const query = params.toString();
+  history.replaceState(null, "", query ? "?" + query : location.pathname);
+}
+
 function applyFilters() {
   const text = filterForm.elements.q.value.trim().toLowerCase();
   const category = filterForm.elements.cat.value;
@@ -148,6 +175,7 @@ async function start() {
   for (const control of filterForm.elements) {
     control.disabled = false;
   }
+  readFiltersFromUrl();
   applyFilters();
 }
 
@@ -186,7 +214,10 @@ retryButton.addEventListener("click", () => {
   start();
 });
 // "input" fires for typing and for select changes, so the list updates live
-filterForm.addEventListener("input", applyFilters);
+filterForm.addEventListener("input", () => {
+  applyFilters();
+  saveFiltersToUrl();
+});
 // Enter in the search box must not reload the page
 filterForm.addEventListener("submit", (event) => event.preventDefault());
 
