@@ -68,13 +68,22 @@ cd dbnit
 git config commit.template .gitmessage
 ```
 
-Start a local server, then open <http://localhost:8000/>:
+Install and start the Vite dev server, then open <http://localhost:5173/dbnit/lab-06/>:
 
 ```sh
-python -m http.server 8000
+cd client
+npm ci
+npm run dev
 ```
 
-The catalog loads `data/modules.json` with `fetch`, which does not work from `file://`, so a server is needed. No install is needed. The `git config` line turns on the commit message template.
+Check the production build:
+
+```sh
+npm run build
+npm run preview
+```
+
+The catalog loads `data/modules.json` with `fetch`, so open the site through a server, not from `file://`. The `git config` line turns on the commit message template.
 
 ## Publishing
 
