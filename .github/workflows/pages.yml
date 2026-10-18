@@ -30,17 +30,27 @@ jobs:
             git worktree add --orphan -b gh-pages site
           fi
 
-      # shortcut: copies root static files; lab 6 switches to the client/dist build
+      # Each branch runs its own copy of this file: lab-01..05 keep their old static copy step
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+
+      - name: Lint and build the client
+        working-directory: client
+        env:
+          HUSKY: 0 # git hooks are for local commits only
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+
       - name: Copy this version into site/<branch>/
         run: |
           rm -rf "site/$GITHUB_REF_NAME"
           mkdir -p "site/$GITHUB_REF_NAME"
-          # leading "/" = skip only these top-level items, not same names deeper
-          rsync -a \
-            --exclude /.git --exclude /.github --exclude /docs \
-            --exclude /README.md --exclude /LICENSE --exclude /.gitmessage \
-            --exclude /.gitignore --exclude /site \
-            ./ "site/$GITHUB_REF_NAME/"
+          cp -r client/dist/. "site/$GITHUB_REF_NAME/"
 
       - name: Rebuild the signpost page (site/index.html)
         run: |

@@ -58,6 +58,11 @@ Find weak spots in your database before they hurt.
 
 - Versions signpost: <https://ksusy.github.io/dbnit/>
 - Lab 1: <https://ksusy.github.io/dbnit/lab-01/>
+- Lab 2: <https://ksusy.github.io/dbnit/lab-02/>
+- Lab 3: <https://ksusy.github.io/dbnit/lab-03/>
+- Lab 4: <https://ksusy.github.io/dbnit/lab-04/>
+- Lab 5: <https://ksusy.github.io/dbnit/lab-05/>
+- Lab 6: <https://ksusy.github.io/dbnit/lab-06/>
 - Repository: <https://github.com/ksusy/dbnit>
 
 ## Run locally
@@ -83,11 +88,18 @@ npm run build
 npm run preview
 ```
 
+Lint and format (ESLint + Prettier, zero warnings). A pre-commit hook runs ESLint and Prettier on the staged files:
+
+```sh
+npm run lint
+npm run format
+```
+
 The catalog loads `data/modules.json` with `fetch`, so open the site through a server, not from `file://`. The `git config` line turns on the commit message template.
 
 ## Publishing
 
-Each push to a `lab-NN` branch runs a GitHub Actions workflow. It copies the site into `gh-pages/lab-NN/` and rebuilds the signpost page. Older versions stay frozen.
+Each push to a `lab-NN` branch runs a GitHub Actions workflow. From lab 6 it lints and builds the Vite client and publishes `client/dist`; the lab 1–5 branches keep their own older workflow that copies static files. The result goes into `gh-pages/lab-NN/` and the signpost page is rebuilt. Older versions stay frozen.
 
 One-time setup after the first run: **Settings → Pages → Deploy from a branch → `gh-pages` / (root)**.
 
