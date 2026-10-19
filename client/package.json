@@ -13,7 +13,11 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
     "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "husky": "^9.1.7",
     "lint-staged": "^16.4.0",
     "prettier": "^3.10.2",
@@ -22,7 +26,12 @@
     "vite": "^7.3.8"
   },
   "lint-staged": {
-    "*.{ts,js}": "eslint --max-warnings 0",
-    "*.{ts,js,css,json}": "prettier --check"
+    "*.{ts,tsx,js}": "eslint --max-warnings 0",
+    "*.{ts,tsx,js,css,json}": "prettier --check"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.7"
   }
 }
