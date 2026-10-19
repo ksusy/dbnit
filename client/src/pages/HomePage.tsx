@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { usePageTitle } from "../usePageTitle";
 import { Layout } from "../components/Layout";
+import { SectionNav } from "../components/SectionNav";
 import type { SectionLink } from "../components/SectionNav";
 
 const SECTIONS: SectionLink[] = [
@@ -39,7 +40,7 @@ const PLAN_ROWS = [
 export function HomePage() {
   usePageTitle("dbnit — database quality checks");
   return (
-    <Layout sections={SECTIONS}>
+    <Layout sidebar={<SectionNav links={SECTIONS} />}>
       <h1>dbnit</h1>
       <p>Find weak spots in your database before they hurt.</p>
       <p>
@@ -158,7 +159,8 @@ export function HomePage() {
       <section className="page-section" id="get-started" tabIndex={-1}>
         <h2>Get started</h2>
         <p>
-          Browse the catalog or pick your tool on the <Link to="/platforms">platforms</Link> page.
+          Browse the <Link to="/catalog">catalog</Link> or pick your tool on the{" "}
+          <Link to="/platforms">platforms</Link> page.
         </p>
       </section>
     </Layout>

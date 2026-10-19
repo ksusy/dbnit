@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
 import { usePageTitle } from "../usePageTitle";
+import { Link } from "react-router";
 import { Layout } from "../components/Layout";
+import { SectionNav } from "../components/SectionNav";
 import type { SectionLink } from "../components/SectionNav";
 
 interface Platform {
@@ -59,7 +61,7 @@ const PLATFORMS: Platform[] = [
 export function PlatformsPage() {
   usePageTitle("Platforms — dbnit");
   return (
-    <Layout sections={SECTIONS}>
+    <Layout sidebar={<SectionNav links={SECTIONS} />}>
       <h1>Platforms</h1>
       <svg
         className="page-icon"
@@ -85,7 +87,9 @@ export function PlatformsPage() {
       <section className="page-section" id="setup" tabIndex={-1}>
         <h2>Setup in three steps</h2>
         <ol>
-          <li>Pick modules in the catalog.</li>
+          <li>
+            Pick modules in the <Link to="/catalog">catalog</Link>.
+          </li>
           <li>Copy the install command.</li>
           <li>Run it in your project root.</li>
         </ol>

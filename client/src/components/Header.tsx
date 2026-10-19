@@ -32,6 +32,11 @@ export function Header() {
               </NavLink>
             </li>
             <li>
+              <NavLink className="site-nav__link" to="/catalog">
+                Catalog
+              </NavLink>
+            </li>
+            <li>
               <NavLink className="site-nav__link" to="/platforms">
                 Platforms
               </NavLink>
