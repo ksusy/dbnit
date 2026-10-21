@@ -8,7 +8,9 @@ export function App() {
     <HashRouter>
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/catalog" element={<CatalogPage />} />
+        <Route path="/catalog" element={<CatalogPage />}>
+          <Route path=":slug" element={null} />
+        </Route>
         <Route path="/platforms" element={<PlatformsPage />} />
       </Routes>
     </HashRouter>

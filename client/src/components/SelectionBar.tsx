@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { installCommand } from "../installCommand";
 
 interface SelectionBarProps {
   slugs: string[];
@@ -11,7 +12,7 @@ interface CopyResult {
 
 export function SelectionBar({ slugs }: SelectionBarProps) {
   const [copyResult, setCopyResult] = useState<CopyResult | null>(null);
-  const command = "npx dbnit add " + slugs.join(" ");
+  const command = installCommand(slugs);
   // The message belongs to one command: a changed selection hides it
   const status = copyResult?.command === command ? copyResult.text : "";
 

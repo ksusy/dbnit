@@ -5,9 +5,10 @@ interface ModuleGridProps {
   modules: Module[];
   selected: Set<string>;
   onToggle: (slug: string) => void;
+  onOpen: (slug: string, opener: HTMLElement) => void;
 }
 
-export function ModuleGrid({ modules, selected, onToggle }: ModuleGridProps) {
+export function ModuleGrid({ modules, selected, onToggle, onOpen }: ModuleGridProps) {
   return (
     <div className="card-grid">
       {modules.map((module) => (
@@ -16,6 +17,7 @@ export function ModuleGrid({ modules, selected, onToggle }: ModuleGridProps) {
           module={module}
           selected={selected.has(module.slug)}
           onToggle={onToggle}
+          onOpen={onOpen}
         />
       ))}
     </div>

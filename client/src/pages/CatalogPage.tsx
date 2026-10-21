@@ -1,9 +1,16 @@
 import { useEffect, useRef, useState } from "react";
-import { useLocation, useNavigationType, useSearchParams } from "react-router";
+import {
+  useLocation,
+  useNavigate,
+  useNavigationType,
+  useParams,
+  useSearchParams,
+} from "react-router";
 import { CategorySidebar } from "../components/CategorySidebar";
 import { Filters } from "../components/Filters";
 import { Layout } from "../components/Layout";
 import { ModuleGrid } from "../components/ModuleGrid";
+import { ModuleModal } from "../components/ModuleModal";
 import { SelectionBar } from "../components/SelectionBar";
 import { SuggestForm } from "../components/SuggestForm";
 import type { LoadState } from "../types/load-state";
@@ -16,14 +23,26 @@ import { parseModules } from "../validate";
 const MODULES_URL = "data/modules.json";
 const LOAD_ERROR_TEXT = "Could not load the modules. Check your connection and try again.";
 
+// location.state of the details route: set when the user opened it from the grid, so Close can go Back
+function openedFromGrid(state: unknown): boolean {
+  return (
+    typeof state === "object" && state !== null && "fromGrid" in state && state.fromGrid === true
+  );
+}
+
+// Also rendered for /catalog/:slug (nested route without an element): the page stays mounted,
+// so the data, filters and selection survive while the dialog is open
 export function CatalogPage() {
-  usePageTitle("Module catalog — dbnit");
   const [state, setState] = useState<LoadState<Module[]>>({ status: "loading" });
   // Bumping it re-runs the load effect: that is what Retry does
   const [attempt, setAttempt] = useState(0);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [params, setParams] = useSearchParams();
   const statusRef = useRef<HTMLParagraphElement>(null);
+  const navigate = useNavigate();
+  const { slug } = useParams();
+  // The card button that opened the dialog, so focus can go back to it
+  const openerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -101,8 +120,43 @@ export function CatalogPage() {
     setAttempt(attempt + 1);
   }
 
-  const ready = state.status === "ready";
   const allModules = state.status === "ready" ? state.data : undefined;
+  const openModule = allModules?.find((item) => item.slug === slug);
+  usePageTitle(openModule ? openModule.slug + " — dbnit" : "Module catalog — dbnit");
+
+  function openDetails(moduleSlug: string, opener: HTMLElement): void {
+    openerRef.current = opener;
+    navigate(
+      { pathname: "/catalog/" + moduleSlug, search: location.search },
+      { state: { fromGrid: true } },
+    );
+  }
+
+  function closeDetails(): void {
+    if (openedFromGrid(location.state)) {
+      navigate(-1);
+    } else {
+      // A direct link has no card that opened it: focus lands on the status line, not on <body>
+      openerRef.current = statusRef.current;
+      navigate({ pathname: "/catalog", search: location.search }, { replace: true });
+    }
+  }
+
+  // Unknown slug in a direct link: back to the catalog (a not-found page comes later)
+  useEffect(() => {
+    if (allModules && slug && !openModule) {
+      navigate({ pathname: "/catalog", search: location.search }, { replace: true });
+    }
+  }, [allModules, slug, openModule, navigate, location.search]);
+
+  // Back, Esc, backdrop and Close all end here
+  useEffect(() => {
+    if (!slug && openerRef.current?.isConnected) {
+      openerRef.current.focus();
+    }
+  }, [slug]);
+
+  const ready = state.status === "ready";
   const text = query.trim().toLowerCase();
   const visible = (allModules ?? []).filter(
     (item) =>
@@ -144,7 +198,12 @@ export function CatalogPage() {
             Retry
           </button>
         )}
-        <ModuleGrid modules={visible} selected={selected} onToggle={toggleSelected} />
+        <ModuleGrid
+          modules={visible}
+          selected={selected}
+          onToggle={toggleSelected}
+          onOpen={openDetails}
+        />
         <SelectionBar slugs={[...selected]} />
       </section>
       <section className="page-section">
@@ -155,6 +214,7 @@ export function CatalogPage() {
         </p>
         <SuggestForm />
       </section>
+      {openModule && <ModuleModal module={openModule} onClose={closeDetails} />}
     </Layout>
   );
 }
