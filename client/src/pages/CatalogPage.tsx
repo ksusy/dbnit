@@ -13,9 +13,8 @@ import { ModuleGrid } from "../components/ModuleGrid";
 import { ModuleModal } from "../components/ModuleModal";
 import { SelectionBar } from "../components/SelectionBar";
 import { SuggestForm } from "../components/SuggestForm";
-import type { LoadState } from "../types/load-state";
+import { useFetch } from "../hooks/useFetch";
 import { CATEGORIES, KINDS } from "../types/module";
-import type { Module } from "../types/module";
 import { usePageTitle } from "../usePageTitle";
 import { parseModules } from "../validate";
 
@@ -33,9 +32,7 @@ function openedFromGrid(state: unknown): boolean {
 // Also rendered for /catalog/:slug (nested route without an element): the page stays mounted,
 // so the data, filters and selection survive while the dialog is open
 export function CatalogPage() {
-  const [state, setState] = useState<LoadState<Module[]>>({ status: "loading" });
-  // Bumping it re-runs the load effect: that is what Retry does
-  const [attempt, setAttempt] = useState(0);
+  const { state, retry: reload } = useFetch(MODULES_URL, parseModules, LOAD_ERROR_TEXT);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [params, setParams] = useSearchParams();
   const statusRef = useRef<HTMLParagraphElement>(null);
@@ -43,29 +40,6 @@ export function CatalogPage() {
   const { slug } = useParams();
   // The card button that opened the dialog, so focus can go back to it
   const openerRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    fetch(MODULES_URL, { signal: controller.signal })
-      .then(async (response) => {
-        if (!response.ok) {
-          throw new Error("Request failed with status " + response.status);
-        }
-        const data: unknown = await response.json();
-        return parseModules(data);
-      })
-      .then((modules) => setState({ status: "ready", data: modules }))
-      .catch((error: unknown) => {
-        // Leaving the page (or StrictMode's first run) aborts the request on purpose
-        if (error instanceof DOMException && error.name === "AbortError") {
-          return;
-        }
-        // The user sees a short message; the exact reason goes to the console
-        console.error(error);
-        setState({ status: "error", message: LOAD_ERROR_TEXT });
-      });
-    return () => controller.abort();
-  }, [attempt]);
 
   // The search text is also kept in state: the router updates the URL a tick late and would drop fast keystrokes
   const [query, setQuery] = useState(params.get("q") ?? "");
@@ -116,8 +90,7 @@ export function CatalogPage() {
   function retry(): void {
     // Focus goes to the status line first: the Retry button is about to disappear
     statusRef.current?.focus();
-    setState({ status: "loading" });
-    setAttempt(attempt + 1);
+    reload();
   }
 
   const allModules = state.status === "ready" ? state.data : undefined;
