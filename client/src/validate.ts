@@ -55,3 +55,47 @@ export function parseModules(data: unknown): Module[] {
   });
   return modules;
 }
+
+export type FieldName = "name" | "kind" | "category" | "link" | "description" | "email" | "consent";
+
+export interface SuggestionValues {
+  name: string;
+  kind: string;
+  category: string;
+  link: string;
+  description: string;
+  email: string;
+  consent: boolean;
+}
+
+// The same rules as the constraint attributes in SuggestForm; the message text is what the user sees
+export function validateSuggestion(values: SuggestionValues): Partial<Record<FieldName, string>> {
+  const errors: Partial<Record<FieldName, string>> = {};
+  const nameLength = values.name.trim().length;
+  if (nameLength < 3 || nameLength > 60) {
+    errors.name = "Enter a name of 3 to 60 characters.";
+  }
+  if (!isOneOf(KINDS, values.kind)) {
+    errors.kind = "Choose a kind.";
+  }
+  if (!isOneOf(CATEGORIES, values.category)) {
+    errors.category = "Choose a category.";
+  }
+  // The link is optional, but when it is filled it must be https
+  const link = values.link.trim();
+  if (link !== "" && !(link.startsWith("https://") && URL.canParse(link))) {
+    errors.link = "Enter a link that starts with https://.";
+  }
+  const descriptionLength = values.description.trim().length;
+  if (descriptionLength < 20 || descriptionLength > 500) {
+    errors.description = "Describe the module in 20 to 500 characters.";
+  }
+  // Light check on purpose: something@domain.tld; the real check is a confirmation email (later)
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
+    errors.email = "Enter a valid email address.";
+  }
+  if (!values.consent) {
+    errors.consent = "Please agree before sending.";
+  }
+  return errors;
+}

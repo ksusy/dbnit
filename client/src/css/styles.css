@@ -19,7 +19,7 @@ body {
   line-height: var(--leading-body);
 }
 
-/* Page layout: grid with named areas, on <body class="page">. Base = one column. */
+/* Page layout: grid with named areas, on the <div class="page"> wrapper. Base = one column. */
 .page {
   margin: 0 auto;
   display: grid;
@@ -575,21 +575,24 @@ code {
   border-color: var(--color-accent);
 }
 
-/* Error: color + dashed border + ring, so it is not color only.
-   The browser's validation bubble gives the text. */
-.field__control:user-invalid {
+/* Error: color + dashed border + ring + text under the field, so it is not color only.
+   :user-invalid is the browser's mark; aria-invalid is set by the form's own check. */
+.field__control:user-invalid,
+.field__control[aria-invalid="true"] {
   border-color: var(--color-error);
   border-style: dashed;
   box-shadow: var(--shadow-error);
 }
 
-.choice__input:user-invalid {
+.choice__input:user-invalid,
+.choice__input[aria-invalid="true"] {
   outline: var(--focus-width) dashed var(--color-error);
   outline-offset: var(--focus-width);
 }
 
 /* Keyboard focus wins over the error mark, so focus stays visible */
-.choice__input:user-invalid:focus-visible {
+.choice__input:user-invalid:focus-visible,
+.choice__input[aria-invalid="true"]:focus-visible {
   outline: var(--focus-width) solid var(--color-accent);
 }
 
@@ -600,6 +603,12 @@ code {
 .field__hint {
   margin: 0;
   color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.field__error {
+  margin: 0;
+  color: var(--color-error);
   font-size: var(--text-sm);
 }
 
