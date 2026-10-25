@@ -13,6 +13,7 @@ import { ModuleGrid } from "../components/ModuleGrid";
 import { ModuleModal } from "../components/ModuleModal";
 import { SelectionBar } from "../components/SelectionBar";
 import { SuggestForm } from "../components/SuggestForm";
+import { NotFoundPage } from "./NotFoundPage";
 import { useFetch } from "../hooks/useFetch";
 import { CATEGORIES, KINDS } from "../types/module";
 import { usePageTitle } from "../usePageTitle";
@@ -95,7 +96,16 @@ export function CatalogPage() {
 
   const allModules = state.status === "ready" ? state.data : undefined;
   const openModule = allModules?.find((item) => item.slug === slug);
-  usePageTitle(openModule ? openModule.slug + " — dbnit" : "Module catalog — dbnit");
+  // Unknown slug in a link: the data is loaded and has no such module, so say so instead of hiding it
+  const unknownSlug = allModules !== undefined && slug !== undefined && !openModule;
+  // This effect runs after the child's, so the not-found title has to be chosen here too
+  let title = "Module catalog — dbnit";
+  if (unknownSlug) {
+    title = "Page not found — dbnit";
+  } else if (openModule) {
+    title = openModule.slug + " — dbnit";
+  }
+  usePageTitle(title);
 
   function openDetails(moduleSlug: string, opener: HTMLElement): void {
     openerRef.current = opener;
@@ -114,13 +124,6 @@ export function CatalogPage() {
       navigate({ pathname: "/catalog", search: location.search }, { replace: true });
     }
   }
-
-  // Unknown slug in a direct link: back to the catalog (a not-found page comes later)
-  useEffect(() => {
-    if (allModules && slug && !openModule) {
-      navigate({ pathname: "/catalog", search: location.search }, { replace: true });
-    }
-  }, [allModules, slug, openModule, navigate, location.search]);
 
   // Back, Esc, backdrop and Close all end here
   useEffect(() => {
@@ -146,6 +149,10 @@ export function CatalogPage() {
       visible.length === 0
         ? "Nothing found. Try another search or filter."
         : "Showing " + visible.length + " of " + allModules.length + " modules";
+  }
+
+  if (unknownSlug) {
+    return <NotFoundPage />;
   }
 
   return (
