@@ -5,8 +5,7 @@ import * as service from "../services/modules.service.js";
 import { parseBody, parseQuery } from "../validate.js";
 
 export function list(req: Request, res: Response) {
-  const { page, limit } = parseQuery(ListQuerySchema, req.query);
-  res.json(service.listModules(page, limit));
+  res.json(service.listModules(parseQuery(ListQuerySchema, req.query)));
 }
 
 export function get(req: Request<{ slug: string }>, res: Response) {

@@ -1,18 +1,46 @@
 import { ApiError } from "../errors.js";
 import * as repo from "../repositories/modules.repository.js";
 import type { StoredModule } from "../repositories/modules.repository.js";
+import type { ListQuery } from "../schemas/list-query.js";
 import type { Module } from "../schemas/module.js";
 
 function notFound(slug: string): ApiError {
   return new ApiError(404, "NOT_FOUND", `Module "${slug}" not found`);
 }
 
-export function listModules(page: number, limit: number) {
-  const all = repo.list();
+function matchesText(item: StoredModule, q: string): boolean {
+  const needle = q.toLowerCase();
+  return [item.slug, item.summary, item.description].some((text) =>
+    text.toLowerCase().includes(needle),
+  );
+}
+
+function applyFilters(items: StoredModule[], query: ListQuery): StoredModule[] {
+  return items.filter(
+    (item) =>
+      (!query.q || matchesText(item, query.q)) &&
+      (!query.category || item.category === query.category) &&
+      (!query.kind || item.kind === query.kind),
+  );
+}
+
+function sortItems(items: StoredModule[], sort: ListQuery["sort"]): StoredModule[] {
+  const field = sort.startsWith("-") ? sort.slice(1) : sort;
+  const direction = sort.startsWith("-") ? -1 : 1;
+  // Slug breaks ties: seed items share one createdAt
+  return [...items].sort((a, b) => {
+    const byField = field === "slug" ? 0 : a.createdAt.localeCompare(b.createdAt);
+    return direction * (byField || a.slug.localeCompare(b.slug));
+  });
+}
+
+export function listModules(query: ListQuery) {
+  const { page, limit } = query;
+  const found = sortItems(applyFilters(repo.list(), query), query.sort);
   const start = (page - 1) * limit;
   return {
-    data: all.slice(start, start + limit),
-    meta: { page, limit, total: all.length, totalPages: Math.ceil(all.length / limit) },
+    data: found.slice(start, start + limit),
+    meta: { page, limit, total: found.length, totalPages: Math.ceil(found.length / limit) },
   };
 }
 
