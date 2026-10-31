@@ -1,0 +1,23 @@
+meta {
+  name: create-module-invalid
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/modules
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "slug": "Bad Slug",
+    "kind": "NOPE"
+  }
+}
+
+assert {
+  res.status: eq 422
+  res.body.error.code: eq VALIDATION_ERROR
+}

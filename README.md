@@ -86,6 +86,8 @@ npm run dev
 
 Fill `.env` before `npm run dev`: `PORT=3000` and `CORS_ORIGIN=http://localhost:5173` (an origin, no trailing slash). The API is then at <http://localhost:3000/api/v1/modules>. `npm run build` type-checks and compiles to `dist/`, `npm start` runs the compiled server.
 
+The request collection lives in `server/requests/`. Open the folder in [Bruno](https://www.usebruno.com/), pick the `local` environment and run the collection against a fresh server: the requests go in order (create → change → delete) and each one checks its status.
+
 Install and start the Vite dev server, then open <http://localhost:5173/dbnit/lab-08/>:
 
 ```sh

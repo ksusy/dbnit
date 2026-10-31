@@ -1,0 +1,20 @@
+meta {
+  name: list-modules-bad-query
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/modules?limit=0
+  body: none
+  auth: none
+}
+
+params:query {
+  limit: 0
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq BAD_REQUEST
+}
