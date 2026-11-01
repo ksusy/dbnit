@@ -1,0 +1,16 @@
+meta {
+  name: unknown-route
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{baseUrl}}/nothing-here
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 404
+  res.body.error.code: eq NOT_FOUND
+}

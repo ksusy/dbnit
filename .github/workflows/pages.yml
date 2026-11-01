@@ -35,7 +35,18 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: client/package-lock.json
+          cache-dependency-path: |
+            server/package-lock.json
+            client/package-lock.json
+
+      - name: Lint and build the server
+        working-directory: server
+        env:
+          HUSKY: 0
+        run: |
+          npm ci
+          npm run lint
+          npm run build
 
       - name: Lint and build the client
         working-directory: client

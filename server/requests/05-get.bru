@@ -1,0 +1,16 @@
+meta {
+  name: get-module
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/modules/pk-missing
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.slug: eq pk-missing
+}

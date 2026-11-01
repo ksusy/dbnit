@@ -1,0 +1,28 @@
+meta {
+  name: create-module-duplicate
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/modules
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "slug": "bruno-test-module",
+    "kind": "RULE",
+    "category": "naming",
+    "plan": "FREE",
+    "summary": "Bruno test module.",
+    "description": "Created by the Bruno collection and deleted at the end of the run.",
+    "platforms": ["claude-code"]
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body.error.code: eq CONFLICT
+}

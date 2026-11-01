@@ -1,0 +1,20 @@
+meta {
+  name: create-module-malformed-json
+  type: http
+  seq: 10
+}
+
+post {
+  url: {{baseUrl}}/modules
+  body: json
+  auth: none
+}
+
+body:json {
+  { "slug": 
+}
+
+assert {
+  res.status: eq 400
+  res.body.error.code: eq BAD_REQUEST
+}

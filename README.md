@@ -63,6 +63,8 @@ Find weak spots in your database before they hurt.
 - Lab 4: <https://ksusy.github.io/dbnit/lab-04/>
 - Lab 5: <https://ksusy.github.io/dbnit/lab-05/>
 - Lab 6: <https://ksusy.github.io/dbnit/lab-06/>
+- Lab 7: <https://ksusy.github.io/dbnit/lab-07/>
+- Lab 8: <https://ksusy.github.io/dbnit/lab-08/> (the API runs locally)
 - Repository: <https://github.com/ksusy/dbnit>
 
 ## Run locally
@@ -73,10 +75,23 @@ cd dbnit
 git config commit.template .gitmessage
 ```
 
-Install and start the Vite dev server, then open <http://localhost:5173/dbnit/lab-06/>:
+The client imports the API's shared Zod schema, so install the server first:
 
 ```sh
-cd client
+cd server
+npm ci
+cp .env.example .env
+npm run dev
+```
+
+Fill `.env` before `npm run dev`: `PORT=3000` and `CORS_ORIGIN=http://localhost:5173` (an origin, no trailing slash). The API is then at <http://localhost:3000/api/v1/modules>. `npm run build` type-checks and compiles to `dist/`, `npm start` runs the compiled server.
+
+The request collection lives in `server/requests/`. Open the folder in [Bruno](https://www.usebruno.com/), pick the `local` environment and run the collection against a fresh server: the requests go in order (create → change → delete) and each one checks its status.
+
+Install and start the Vite dev server, then open <http://localhost:5173/dbnit/lab-08/>:
+
+```sh
+cd ../client
 npm ci
 npm run dev
 ```
@@ -99,7 +114,7 @@ The catalog loads `data/modules.json` with `fetch`, so open the site through a s
 
 ## Publishing
 
-Each push to a `lab-NN` branch runs a GitHub Actions workflow. From lab 6 it lints and builds the Vite client and publishes `client/dist`; the lab 1–5 branches keep their own older workflow that copies static files. The result goes into `gh-pages/lab-NN/` and the signpost page is rebuilt. Older versions stay frozen.
+Each push to a `lab-NN` branch runs a GitHub Actions workflow. From lab 8 it also lints and type-checks the server; from lab 6 it lints and builds the Vite client and publishes `client/dist`; the lab 1–5 branches keep their own older workflow that copies static files. The result goes into `gh-pages/lab-NN/` and the signpost page is rebuilt. Older versions stay frozen.
 
 One-time setup after the first run: **Settings → Pages → Deploy from a branch → `gh-pages` / (root)**.
 

@@ -1,29 +1,10 @@
-// Reference lists are the single source: the types come from them and the runtime checks use them
-export const KINDS = ["RULE", "SKILL", "AI", "PACK"] as const;
-export const PLANS = ["FREE", "VIP"] as const;
-export const CATEGORIES = [
-  "structure",
-  "keys-relations",
-  "indexes",
-  "triggers-timestamps",
-  "constraints",
-  "naming",
-  "business-logic",
-  "packs",
-] as const;
-export const PLATFORMS = ["claude-code", "codex", "cursor", "copilot", "antigravity"] as const;
+// The contract lives in the server's Zod schema; the client reuses it so both sides never drift
+import type { Module } from "../../../server/src/schemas/module";
 
-export type ModuleKind = (typeof KINDS)[number];
-export type Plan = (typeof PLANS)[number];
-export type Category = (typeof CATEGORIES)[number];
-export type Platform = (typeof PLATFORMS)[number];
+export { CATEGORIES, KINDS, PLANS, PLATFORMS } from "../../../server/src/schemas/module";
+export type { Module };
 
-export interface Module {
-  slug: string;
-  kind: ModuleKind;
-  category: Category;
-  plan: Plan;
-  summary: string;
-  description: string;
-  platforms: Platform[];
-}
+export type ModuleKind = Module["kind"];
+export type Plan = Module["plan"];
+export type Category = Module["category"];
+export type Platform = Module["platforms"][number];

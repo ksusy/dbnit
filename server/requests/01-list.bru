@@ -1,0 +1,16 @@
+meta {
+  name: list-modules
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/modules
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 200
+  res.body.meta.page: eq 1
+}

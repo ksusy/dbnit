@@ -1,0 +1,22 @@
+meta {
+  name: patch-module
+  type: http
+  seq: 11
+}
+
+patch {
+  url: {{baseUrl}}/modules/bruno-test-module
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "plan": "VIP"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.plan: eq VIP
+}
