@@ -1,6 +1,12 @@
 import { STATUS_CODES } from "node:http";
 import type { NextFunction, Request, Response } from "express";
+import pg from "pg";
 import { ApiError } from "../errors.js";
+
+// Postgres codes for broken rules: FK (23503), CHECK (23514), NOT NULL (23502),
+// and a text value Postgres cannot store, like a NUL byte (22021).
+// Zod catches most of these first; the database is the last guard.
+const BROKEN_RULE_CODES = new Set(["23503", "23514", "23502", "22021"]);
 
 // body-parser errors are plain Errors with a `type` field
 function hasType(err: unknown, type: string) {
@@ -41,6 +47,18 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
   const status = clientStatus(err);
   if (err instanceof ApiError) {
     send(res, err.status, err.code, err.message, err.details);
+  } else if (err instanceof pg.DatabaseError && err.code === "23505") {
+    // UNIQUE: the only safe duplicate check, two requests can race past any SELECT first
+    // modules.slug is the only UNIQUE a client can hit, so the field is named for the form
+    const details =
+      err.constraint === "modules_slug_key"
+        ? [{ field: "slug", message: "This slug is taken" }]
+        : [];
+    send(res, 409, "CONFLICT", "A record with this key already exists", details);
+  } else if (err instanceof pg.DatabaseError && BROKEN_RULE_CODES.has(err.code ?? "")) {
+    // The constraint name helps us debug, but stays out of the response
+    console.error(`Broken database rule: ${err.constraint ?? err.code}`);
+    send(res, 400, "BAD_REQUEST", "Request breaks a data rule");
   } else if (hasType(err, "entity.parse.failed")) {
     send(res, 400, "BAD_REQUEST", "Request body is not valid JSON");
   } else if (status !== undefined) {

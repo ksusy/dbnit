@@ -22,10 +22,8 @@ export async function getModule(slug: string): Promise<StoredModule> {
   return found;
 }
 
+// A taken slug is caught by the UNIQUE constraint and answered with 409 by the error handler
 export async function createModule(input: Module): Promise<StoredModule> {
-  if (await repo.findBySlug(input.slug)) {
-    throw new ApiError(409, "CONFLICT", `Module "${input.slug}" already exists`);
-  }
   return repo.insert(input);
 }
 
