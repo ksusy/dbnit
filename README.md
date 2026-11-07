@@ -100,6 +100,12 @@ npm run migrate -- up
 
 `npm run migrate -- down` rolls the last migration back.
 
+Fill them with the modules from `client/public/data/modules.json` (safe to run again, it skips existing slugs):
+
+```sh
+npm run seed
+```
+
 The request collection lives in `server/requests/`. Open the folder in [Bruno](https://www.usebruno.com/), pick the `local` environment and run the collection against a fresh server: the requests go in order (create → change → delete) and each one checks its status.
 
 Install and start the Vite dev server, then open <http://localhost:5173/dbnit/lab-08/>:
