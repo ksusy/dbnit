@@ -1,11 +1,5 @@
-import { CATEGORIES, KINDS } from "./types/module";
 import type { Module } from "./types/module";
 import { ModuleSchema } from "../../server/src/schemas/module";
-
-// list.some instead of list.includes: includes only accepts the narrow type, not unknown
-function isOneOf<T extends string>(list: readonly T[], value: unknown): value is T {
-  return list.some((item) => item === value);
-}
 
 export function parseModules(data: unknown): Module[] {
   if (!Array.isArray(data)) {
@@ -28,46 +22,79 @@ export function parseModules(data: unknown): Module[] {
   return modules;
 }
 
-export type FieldName = "name" | "kind" | "category" | "link" | "description" | "email" | "consent";
+// The API sends the stored fields too; the client only needs the contract's fields
+const STORED_ONLY_KEYS = ["createdAt", "updatedAt"];
 
-export interface SuggestionValues {
-  name: string;
-  kind: string;
-  category: string;
-  link: string;
-  description: string;
-  email: string;
-  consent: boolean;
+export function parseApiModules(body: unknown): Module[] {
+  if (typeof body !== "object" || body === null || !("data" in body) || !Array.isArray(body.data)) {
+    throw new Error("API response must be an object with a data array");
+  }
+  const items: unknown[] = body.data;
+  return parseModules(
+    items.map((item) =>
+      typeof item === "object" && item !== null
+        ? Object.fromEntries(
+            Object.entries(item).filter(([key]) => !STORED_ONLY_KEYS.includes(key)),
+          )
+        : item,
+    ),
+  );
 }
 
-// The same rules as the constraint attributes in SuggestForm; the message text is what the user sees
-export function validateSuggestion(values: SuggestionValues): Partial<Record<FieldName, string>> {
-  const errors: Partial<Record<FieldName, string>> = {};
-  const nameLength = values.name.trim().length;
-  if (nameLength < 3 || nameLength > 60) {
-    errors.name = "Enter a name of 3 to 60 characters.";
+// The order of the form, so the first invalid field gets the focus
+export const FIELD_ORDER = [
+  "slug",
+  "kind",
+  "category",
+  "plan",
+  "summary",
+  "description",
+  "platforms",
+] as const;
+
+export type FieldName = (typeof FIELD_ORDER)[number];
+export type FieldErrors = Partial<Record<FieldName, string>>;
+
+// Select and radios start empty, so "" is a value the schema rejects
+export interface ModuleFormValues {
+  slug: string;
+  kind: string;
+  category: string;
+  plan: string;
+  summary: string;
+  description: string;
+  platforms: string[];
+}
+
+// What the user sees; the shared schema only decides which field is wrong
+export const FIELD_MESSAGES: Record<FieldName, string> = {
+  slug: "Use lowercase letters, digits and single hyphens, up to 60 characters.",
+  kind: "Choose a kind.",
+  category: "Choose a category.",
+  plan: "Choose a plan.",
+  summary: "Enter a summary of up to 160 characters.",
+  description: "Enter a description of up to 500 characters.",
+  platforms: "Choose at least one platform.",
+};
+
+export function toFieldName(name: unknown): FieldName | undefined {
+  return FIELD_ORDER.find((field) => field === name);
+}
+
+// The module is set only when the values are valid (trimmed by the schema)
+export function validateModule(values: ModuleFormValues): {
+  errors: FieldErrors;
+  module: Module | undefined;
+} {
+  const errors: FieldErrors = {};
+  const result = ModuleSchema.safeParse(values);
+  if (!result.success) {
+    for (const issue of result.error.issues) {
+      const field = toFieldName(issue.path[0]);
+      if (field) {
+        errors[field] = FIELD_MESSAGES[field];
+      }
+    }
   }
-  if (!isOneOf(KINDS, values.kind)) {
-    errors.kind = "Choose a kind.";
-  }
-  if (!isOneOf(CATEGORIES, values.category)) {
-    errors.category = "Choose a category.";
-  }
-  // The link is optional, but when it is filled it must be https
-  const link = values.link.trim();
-  if (link !== "" && !(link.startsWith("https://") && URL.canParse(link))) {
-    errors.link = "Enter a link that starts with https://.";
-  }
-  const descriptionLength = values.description.trim().length;
-  if (descriptionLength < 20 || descriptionLength > 500) {
-    errors.description = "Describe the module in 20 to 500 characters.";
-  }
-  // Light check on purpose: something@domain.tld; the real check is a confirmation email (later)
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
-    errors.email = "Enter a valid email address.";
-  }
-  if (!values.consent) {
-    errors.consent = "Please agree before sending.";
-  }
-  return errors;
+  return { errors, module: result.success ? result.data : undefined };
 }

@@ -12,15 +12,13 @@ import { Layout } from "../components/Layout";
 import { ModuleGrid } from "../components/ModuleGrid";
 import { ModuleModal } from "../components/ModuleModal";
 import { SelectionBar } from "../components/SelectionBar";
-import { SuggestForm } from "../components/SuggestForm";
+import { ModuleForm } from "../components/ModuleForm";
 import { NotFoundPage } from "./NotFoundPage";
+import { API_MODE, MODULES_URL, parseCatalog } from "../api";
 import { useFetch } from "../hooks/useFetch";
 import { CATEGORIES, KINDS } from "../types/module";
 import { usePageTitle } from "../usePageTitle";
-import { parseModules } from "../validate";
 
-// Relative to the page, so it also works under /dbnit/lab-NN/
-const MODULES_URL = "data/modules.json";
 const LOAD_ERROR_TEXT = "Could not load the modules. Check your connection and try again.";
 
 // location.state of the details route: set when the user opened it from the grid, so Close can go Back
@@ -33,7 +31,7 @@ function openedFromGrid(state: unknown): boolean {
 // Also rendered for /catalog/:slug (nested route without an element): the page stays mounted,
 // so the data, filters and selection survive while the dialog is open
 export function CatalogPage() {
-  const { state, retry: reload } = useFetch(MODULES_URL, parseModules, LOAD_ERROR_TEXT);
+  const { state, retry: reload, refresh } = useFetch(MODULES_URL, parseCatalog, LOAD_ERROR_TEXT);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [params, setParams] = useSearchParams();
   const statusRef = useRef<HTMLParagraphElement>(null);
@@ -125,6 +123,23 @@ export function CatalogPage() {
     }
   }
 
+  function finishEdit(): void {
+    refresh();
+    closeDetails();
+  }
+
+  function finishDelete(): void {
+    // The card that opened the dialog is gone with the module, so focus goes to the status line
+    openerRef.current = statusRef.current;
+    setSelected((previous) => {
+      const next = new Set(previous);
+      next.delete(slug ?? "");
+      return next;
+    });
+    refresh();
+    closeDetails();
+  }
+
   // Back, Esc, backdrop and Close all end here
   useEffect(() => {
     if (!slug && openerRef.current?.isConnected) {
@@ -187,14 +202,25 @@ export function CatalogPage() {
         <SelectionBar slugs={[...selected]} />
       </section>
       <section className="page-section">
-        <h2>Suggest a module</h2>
-        <p>
-          Know a check that is missing? Send it to us. All fields are required unless marked
-          optional.
-        </p>
-        <SuggestForm />
+        <h2>Add a module</h2>
+        {API_MODE ? (
+          <>
+            <p>Add a module to the catalog. All fields are required.</p>
+            <ModuleForm onSaved={refresh} />
+          </>
+        ) : (
+          <p>Adding modules works only when the site runs with the local API.</p>
+        )}
       </section>
-      {openModule && <ModuleModal module={openModule} onClose={closeDetails} />}
+      {openModule && (
+        <ModuleModal
+          module={openModule}
+          writable={API_MODE}
+          onClose={closeDetails}
+          onEdited={finishEdit}
+          onDeleted={finishDelete}
+        />
+      )}
     </Layout>
   );
 }

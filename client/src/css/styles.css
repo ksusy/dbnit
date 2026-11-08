@@ -424,6 +424,13 @@ code {
   padding: var(--space-4);
 }
 
+/* Edit / Delete / Close in a row; wraps on a narrow phone */
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
 .dialog__text {
   margin: 0;
 }
