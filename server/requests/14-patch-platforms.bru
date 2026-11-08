@@ -1,0 +1,22 @@
+meta {
+  name: patch-module-platforms
+  type: http
+  seq: 14
+}
+
+patch {
+  url: {{baseUrl}}/modules/bruno-test-module
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "platforms": ["codex", "cursor"]
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.platforms: eq ["codex","cursor"]
+}

@@ -86,9 +86,29 @@ npm run dev
 
 Fill `.env` before `npm run dev`: `PORT=3000` and `CORS_ORIGIN=http://localhost:5173` (an origin, no trailing slash). The API is then at <http://localhost:3000/api/v1/modules>. `npm run build` type-checks and compiles to `dist/`, `npm start` runs the compiled server.
 
+The API stores data in PostgreSQL. Have PostgreSQL running locally and create the database once (`createdb dbnit`, or `CREATE DATABASE dbnit;` in `psql`). Local services can listen on different ports (5432 or 5433 are common), so use the port yours really uses. Put the connection string in `server/.env`, for example `DATABASE_URL=postgres://postgres:<password>@localhost:5432/dbnit`, then create the tables. No local PostgreSQL? Start one in Docker and use `postgres://dbnit:<password>@localhost:5434/dbnit`:
+
+```sh
+docker run -d --name dbnit-postgres -e POSTGRES_USER=dbnit -e POSTGRES_PASSWORD=<password> -e POSTGRES_DB=dbnit -p 127.0.0.1:5434:5432 -v dbnit-pgdata:/var/lib/postgresql postgres:18
+```
+
+Create the tables:
+
+```sh
+npm run migrate -- up
+```
+
+`npm run migrate -- down` rolls the last migration back.
+
+Fill them with the modules from `client/public/data/modules.json` (safe to run again, it skips existing slugs):
+
+```sh
+npm run seed
+```
+
 The request collection lives in `server/requests/`. Open the folder in [Bruno](https://www.usebruno.com/), pick the `local` environment and run the collection against a fresh server: the requests go in order (create → change → delete) and each one checks its status.
 
-Install and start the Vite dev server, then open <http://localhost:5173/dbnit/lab-08/>:
+Install and start the Vite dev server, then open <http://localhost:5173/dbnit/lab-09/>:
 
 ```sh
 cd ../client
@@ -110,7 +130,7 @@ npm run lint
 npm run format
 ```
 
-The catalog loads `data/modules.json` with `fetch`, so open the site through a server, not from `file://`. The `git config` line turns on the commit message template.
+Without settings the catalog is read-only: it loads `data/modules.json` with `fetch`, so open the site through a server, not from `file://`. This is also what the published GitHub Pages copy does: it has no API, so adding, editing and deleting are hidden there. To use the catalog with the local API, copy `client/.env.example` to `client/.env` and set `VITE_API_URL=http://localhost:<PORT>` (the `PORT` of `server/.env`). `CORS_ORIGIN` in `server/.env` must be `http://localhost:5173`. Restart `npm run dev`: the catalog now loads from the API, and the "Add a module" form and the Edit and Delete buttons in the details dialog work. The `git config` line turns on the commit message template.
 
 ## Publishing
 
