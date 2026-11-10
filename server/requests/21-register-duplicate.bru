@@ -1,0 +1,23 @@
+meta {
+  name: register-duplicate
+  type: http
+  seq: 21
+}
+
+post {
+  url: {{baseUrl}}/auth/register
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{authEmail}}",
+    "password": "bruno-test-password"
+  }
+}
+
+assert {
+  res.status: eq 409
+  res.body.error.details[0].field: eq email
+}

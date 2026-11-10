@@ -1,0 +1,28 @@
+meta {
+  name: register
+  type: http
+  seq: 20
+}
+
+post {
+  url: {{baseUrl}}/auth/register
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{authEmail}}",
+    "password": "bruno-test-password"
+  }
+}
+
+script:pre-request {
+  // A fresh email every run, so the collection also runs on a database that already has users
+  bru.setVar("authEmail", "bruno-" + Date.now() + "@example.com");
+}
+
+assert {
+  res.status: eq 201
+  res.body.role: eq FREE
+}

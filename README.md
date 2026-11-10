@@ -130,7 +130,7 @@ npm run lint
 npm run format
 ```
 
-Without settings the catalog is read-only: it loads `data/modules.json` with `fetch`, so open the site through a server, not from `file://`. This is also what the published GitHub Pages copy does: it has no API, so adding, editing and deleting are hidden there. To use the catalog with the local API, copy `client/.env.example` to `client/.env` and set `VITE_API_URL=http://localhost:<PORT>` (the `PORT` of `server/.env`). `CORS_ORIGIN` in `server/.env` must be `http://localhost:5173`. Restart `npm run dev`: the catalog now loads from the API, and the "Add a module" form and the Edit and Delete buttons in the details dialog work. The `git config` line turns on the commit message template.
+Without settings the catalog is read-only: it loads `data/modules.json` with `fetch`, so open the site through a server, not from `file://`. This is also what the published GitHub Pages copy does: it has no API, so adding, editing and deleting are hidden there. To use the catalog with the local API, copy `client/.env.example` to `client/.env` and set `VITE_API_URL=/api`. The Vite dev server forwards `/api` to `http://localhost:3000`, so the browser sees one origin and the session cookie works; if the API runs on another port, start Vite with `VITE_PROXY_TARGET=http://localhost:<PORT>`. Restart `npm run dev`: the catalog now loads from the API, "Sign in" in the header opens the sign-in page, and the "Add a module" form and the Edit and Delete buttons in the details dialog work. The `git config` line turns on the commit message template.
 
 ## Publishing
 

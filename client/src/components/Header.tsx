@@ -1,7 +1,10 @@
 import { Link, NavLink } from "react-router";
+import { API_MODE } from "../api";
+import { useAuth } from "../auth";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Header() {
+  const { user, checking, signOut } = useAuth();
   return (
     <header className="site-header">
       <Link className="site-header__logo" to="/" aria-label="dbnit home">
@@ -41,6 +44,32 @@ export function Header() {
                 Platforms
               </NavLink>
             </li>
+            {API_MODE && !checking && !user && (
+              <li>
+                <NavLink className="site-nav__link" to="/login">
+                  Sign in
+                </NavLink>
+              </li>
+            )}
+            {user && (
+              <>
+                <li>
+                  <code>{user.email}</code>
+                </li>
+                <li>
+                  <span className="card__kind">{user.role}</span>
+                </li>
+                <li>
+                  <button
+                    className="button"
+                    type="button"
+                    onClick={() => signOut().catch(console.error)}
+                  >
+                    Sign out
+                  </button>
+                </li>
+              </>
+            )}
           </ul>
         </nav>
         <ThemeToggle />
