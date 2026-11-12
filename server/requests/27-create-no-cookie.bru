@@ -1,0 +1,32 @@
+meta {
+  name: create-module-no-cookie
+  type: http
+  seq: 27
+}
+
+post {
+  url: {{baseUrl}}/modules
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "slug": "bruno-denied-module",
+    "kind": "RULE",
+    "category": "naming",
+    "plan": "FREE",
+    "summary": "Must never be created.",
+    "description": "No session cookie, so the API refuses it.",
+    "platforms": ["claude-code"]
+  }
+}
+
+docs {
+  Expected 401: not signed in.
+}
+
+assert {
+  res.status: eq 401
+  res.body.error.code: eq UNAUTHORIZED
+}

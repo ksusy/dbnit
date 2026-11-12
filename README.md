@@ -108,6 +108,8 @@ npm run seed
 
 The request collection lives in `server/requests/`. Open the folder in [Bruno](https://www.usebruno.com/), pick the `local` environment and run the collection against a fresh server: the requests go in order (create → change → delete) and each one checks its status.
 
+Reading modules is public; creating, changing and deleting them needs an admin. Register through the site or `POST /api/v1/auth/register`, then run `npm run promote-admin -- <email>` in `server/` to make that account an admin. The Bruno collection logs in as the admin from `server/requests/environments/local.bru` (`adminEmail`, `adminPassword`): register that account once and promote it.
+
 Install and start the Vite dev server, then open <http://localhost:5173/dbnit/lab-09/>:
 
 ```sh

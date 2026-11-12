@@ -10,6 +10,10 @@ post {
   auth: none
 }
 
+headers {
+  Cookie: session={{adminToken}}
+}
+
 body:json {
   {
     "slug": "bruno-test-module",

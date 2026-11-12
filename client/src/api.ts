@@ -12,6 +12,14 @@ export const API_MODE = apiUrl !== "";
 export const MODULES_URL = API_MODE ? apiUrl + "/v1/modules?limit=100" : "data/modules.json";
 export const parseCatalog = API_MODE ? parseApiModules : parseModules;
 
+export const SESSION_ERROR_TEXT =
+  "Your session has expired or you are not an admin. Sign in again.";
+
+// 401 = no valid session, 403 = signed in but not an admin
+export function isAuthError(error: unknown): boolean {
+  return error instanceof ApiError && (error.status === 401 || error.status === 403);
+}
+
 export interface FieldProblem {
   field: string;
   message: string;

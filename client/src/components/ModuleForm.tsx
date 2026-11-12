@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
-import { ApiError, createModule, updateModule } from "../api";
+import { ApiError, createModule, isAuthError, SESSION_ERROR_TEXT, updateModule } from "../api";
 import { CATEGORIES, KINDS, PLANS, PLATFORMS } from "../types/module";
 import type { Module } from "../types/module";
 import { CATEGORY_LABELS, KIND_LABELS, PLAN_LABELS, PLATFORM_LABELS } from "../labels";
@@ -167,6 +167,10 @@ export function ModuleForm({ module, onSaved, onCancel }: ModuleFormProps) {
 
   // 409 = slug taken, 422 = the server's own check; anything else is a failure to save
   function showFailure(error: unknown): void {
+    if (isAuthError(error)) {
+      setNote(SESSION_ERROR_TEXT);
+      return;
+    }
     const found: FieldErrors = {};
     if (error instanceof ApiError && error.status === 409) {
       found.slug = "This slug is taken.";
