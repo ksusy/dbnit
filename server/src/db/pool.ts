@@ -1,7 +1,11 @@
 import pg from "pg";
 import { config } from "../config.js";
 
-export const pool = new pg.Pool({ connectionString: config.databaseUrl });
+export const pool = new pg.Pool({
+  connectionString: config.databaseUrl,
+  // A runaway query is cut after 5 s instead of holding a connection
+  statement_timeout: 5000,
+});
 
 // An idle connection can drop (DB restart, cloud timeout); without a listener that error kills the process
 pool.on("error", (error) => {
