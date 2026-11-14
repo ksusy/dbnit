@@ -75,7 +75,7 @@ cd dbnit
 git config commit.template .gitmessage
 ```
 
-The client imports the API's shared Zod schema, so install the server first:
+Start the API (the client imports its shared Zod schema, but has its own `zod` copy, so `client/` installs on its own):
 
 ```sh
 cd server
