@@ -1,3 +1,5 @@
+// First import: zod must be configured before any schema module is evaluated
+import "./zod-config";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";

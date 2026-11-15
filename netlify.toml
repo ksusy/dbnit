@@ -1,0 +1,32 @@
+# Live client. The API runs on Render; Netlify forwards /api/* to it,
+# so the browser sees one origin and the session cookie stays first-party.
+
+[build]
+  base = "client"
+  # The live site sits at the domain root, not under /dbnit/lab-NN/
+  command = "npm run build -- --base=/"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+  HUSKY = "0"
+  VITE_API_URL = "/api"
+
+[[redirects]]
+  from = "/api/*"
+  to = "https://dbnit-api.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# File names under /assets/ carry a content hash, so they never change
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

@@ -85,6 +85,7 @@ jobs:
               echo "<li><a href=\"$name/\">Lab ${name#lab-}</a></li>"
             done
             echo '</ul>'
+            echo '<p><a href="https://dbnit.netlify.app">Live app</a> (with the API; these copies are read-only)</p>'
             echo '<p><a href="https://github.com/ksusy/dbnit">Source code on GitHub</a></p>'
             echo '</main>'
             echo '</body>'
