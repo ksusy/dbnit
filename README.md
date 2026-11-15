@@ -56,6 +56,7 @@ Find weak spots in your database before they hurt.
 
 ## Links
 
+- Live app: <https://dbnit.netlify.app> (client on Netlify, API on Render, database on Neon)
 - Versions signpost: <https://ksusy.github.io/dbnit/>
 - Lab 1: <https://ksusy.github.io/dbnit/lab-01/>
 - Lab 2: <https://ksusy.github.io/dbnit/lab-02/>
@@ -65,6 +66,8 @@ Find weak spots in your database before they hurt.
 - Lab 6: <https://ksusy.github.io/dbnit/lab-06/>
 - Lab 7: <https://ksusy.github.io/dbnit/lab-07/>
 - Lab 8: <https://ksusy.github.io/dbnit/lab-08/> (the API runs locally)
+- Lab 9: <https://ksusy.github.io/dbnit/lab-09/> (read-only copy)
+- Lab 10: <https://ksusy.github.io/dbnit/lab-10/> (read-only copy; sign-in works on the live app)
 - Repository: <https://github.com/ksusy/dbnit>
 
 ## Run locally
@@ -75,16 +78,15 @@ cd dbnit
 git config commit.template .gitmessage
 ```
 
-Start the API (the client imports its shared Zod schema, but has its own `zod` copy, so `client/` installs on its own):
+Set up the API (the client imports its shared Zod schema, but has its own `zod` copy, so `client/` installs on its own):
 
 ```sh
 cd server
 npm ci
 cp .env.example .env
-npm run dev
 ```
 
-Fill `.env` before `npm run dev`: `PORT=3000` and `CORS_ORIGIN=http://localhost:5173` (an origin, no trailing slash). The API is then at <http://localhost:3000/api/v1/modules>. `npm run build` type-checks and compiles to `dist/`, `npm start` runs the compiled server.
+Fill `.env`: `PORT=3000`, `CORS_ORIGIN=http://localhost:5173` (an origin, no trailing slash) and `JWT_SECRET` — a random string of at least 32 characters that signs the session tokens, for example from `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`. The API is then at <http://localhost:3000/api/v1/modules>. `npm run build` type-checks and compiles to `dist/`, `npm start` runs the compiled server.
 
 The API stores data in PostgreSQL. Have PostgreSQL running locally and create the database once (`createdb dbnit`, or `CREATE DATABASE dbnit;` in `psql`). Local services can listen on different ports (5432 or 5433 are common), so use the port yours really uses. Put the connection string in `server/.env`, for example `DATABASE_URL=postgres://postgres:<password>@localhost:5432/dbnit`, then create the tables. No local PostgreSQL? Start one in Docker and use `postgres://dbnit:<password>@localhost:5434/dbnit`:
 
@@ -104,6 +106,12 @@ Fill them with the modules from `client/public/data/modules.json` (safe to run a
 
 ```sh
 npm run seed
+```
+
+Start the API:
+
+```sh
+npm run dev
 ```
 
 The request collection lives in `server/requests/`. Open the folder in [Bruno](https://www.usebruno.com/), pick the `local` environment and run the collection against a fresh server: the requests go in order (create → change → delete) and each one checks its status.
@@ -139,6 +147,28 @@ Without settings the catalog is read-only: it loads `data/modules.json` with `fe
 Each push to a `lab-NN` branch runs a GitHub Actions workflow. From lab 8 it also lints and type-checks the server; from lab 6 it lints and builds the Vite client and publishes `client/dist`; the lab 1–5 branches keep their own older workflow that copies static files. The result goes into `gh-pages/lab-NN/` and the signpost page is rebuilt. Older versions stay frozen.
 
 One-time setup after the first run: **Settings → Pages → Deploy from a branch → `gh-pages` / (root)**.
+
+A separate CI workflow lints and type-checks the server and the client on every push and pull request.
+
+## Deployment
+
+The live app has three parts. The browser only talks to Netlify: it forwards `/api/*` to the API, so the session cookie stays on one site.
+
+| Part | Service | Settings |
+| --- | --- | --- |
+| Database | [Neon](https://neon.tech) (PostgreSQL) | Create a project, copy the direct (not pooled) connection string with `sslmode=require`: migrations take a session lock that a pooled connection can lose |
+| API | [Render](https://render.com) web service `dbnit-api` | Root directory `server`; build `npm ci --include=dev && npm run build`; start `npm run migrate -- up && npm start`; environment `DATABASE_URL` (Neon), `JWT_SECRET` (new random value), `CORS_ORIGIN=https://dbnit.netlify.app`, `NODE_VERSION=24` |
+| Client | [Netlify](https://www.netlify.com) site `dbnit` | Everything is in `netlify.toml`: build in `client/` with `VITE_API_URL=/api`, the `/api/*` proxy, security headers, long cache for hashed assets |
+
+The start command applies new migrations before the API starts. Fill the catalog once and create the first admin from your machine. Put the Neon connection string into the `DATABASE_URL` variable of that terminal (it wins over `server/.env`):
+
+```sh
+cd server
+npm run seed
+npm run promote-admin -- <email>   # register on the live site first
+```
+
+Secrets live only in the service settings and in the ignored `server/.env`, never in the repository. The free Render plan sleeps when idle, so the first request after a pause can take up to a minute.
 
 ## AI usage
 
