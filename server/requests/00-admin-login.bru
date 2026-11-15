@@ -1,0 +1,34 @@
+meta {
+  name: admin-login
+  type: http
+  seq: 0
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{adminEmail}}",
+    "password": "{{adminPassword}}"
+  }
+}
+
+script:post-response {
+  // Module writes need an admin. Same trick as 22-login: the cookie is Secure, so keep the token
+  const cookie = [res.headers["set-cookie"]].flat().find((line) => line.startsWith("session="));
+  bru.setVar("adminToken", cookie.split(";")[0].slice("session=".length));
+}
+
+docs {
+  Expected 200. Needs an admin account: register {{adminEmail}} once, then run
+  `npm run promote-admin -- admin@example.com` in `server/`.
+}
+
+assert {
+  res.status: eq 200
+  res.body.role: eq ADMIN
+}

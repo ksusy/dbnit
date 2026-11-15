@@ -14,6 +14,7 @@ import { ModuleModal } from "../components/ModuleModal";
 import { SelectionBar } from "../components/SelectionBar";
 import { ModuleForm } from "../components/ModuleForm";
 import { NotFoundPage } from "./NotFoundPage";
+import { useAuth } from "../auth";
 import { API_MODE, MODULES_URL, parseCatalog } from "../api";
 import { useFetch } from "../hooks/useFetch";
 import { CATEGORIES, KINDS } from "../types/module";
@@ -32,6 +33,9 @@ function openedFromGrid(state: unknown): boolean {
 // so the data, filters and selection survive while the dialog is open
 export function CatalogPage() {
   const { state, retry: reload, refresh } = useFetch(MODULES_URL, parseCatalog, LOAD_ERROR_TEXT);
+  const { user } = useAuth();
+  // Everyone else (signed out, FREE, the Pages build) sees a read-only catalog
+  const isAdmin = API_MODE && user?.role === "ADMIN";
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [params, setParams] = useSearchParams();
   const statusRef = useRef<HTMLParagraphElement>(null);
@@ -201,21 +205,17 @@ export function CatalogPage() {
         />
         <SelectionBar slugs={[...selected]} />
       </section>
-      <section className="page-section">
-        <h2>Add a module</h2>
-        {API_MODE ? (
-          <>
-            <p>Add a module to the catalog. All fields are required.</p>
-            <ModuleForm onSaved={refresh} />
-          </>
-        ) : (
-          <p>Adding modules works only when the site runs with the local API.</p>
-        )}
-      </section>
+      {isAdmin && (
+        <section className="page-section">
+          <h2>Add a module</h2>
+          <p>Add a module to the catalog. All fields are required.</p>
+          <ModuleForm onSaved={refresh} />
+        </section>
+      )}
       {openModule && (
         <ModuleModal
           module={openModule}
-          writable={API_MODE}
+          writable={isAdmin}
           onClose={closeDetails}
           onEdited={finishEdit}
           onDeleted={finishDelete}

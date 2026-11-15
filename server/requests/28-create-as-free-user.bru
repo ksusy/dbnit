@@ -1,0 +1,36 @@
+meta {
+  name: create-module-as-free-user
+  type: http
+  seq: 28
+}
+
+post {
+  url: {{baseUrl}}/modules
+  body: json
+  auth: none
+}
+
+headers {
+  Cookie: session={{sessionToken}}
+}
+
+body:json {
+  {
+    "slug": "bruno-denied-module",
+    "kind": "RULE",
+    "category": "naming",
+    "plan": "FREE",
+    "summary": "Must never be created.",
+    "description": "A FREE user is signed in, but the API refuses it.",
+    "platforms": ["claude-code"]
+  }
+}
+
+docs {
+  Expected 403: signed in as a FREE user (login 22), not an admin.
+}
+
+assert {
+  res.status: eq 403
+  res.body.error.code: eq FORBIDDEN
+}

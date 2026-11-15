@@ -49,11 +49,13 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
     send(res, err.status, err.code, err.message, err.details);
   } else if (err instanceof pg.DatabaseError && err.code === "23505") {
     // UNIQUE: the only safe duplicate check, two requests can race past any SELECT first
-    // modules.slug is the only UNIQUE a client can hit, so the field is named for the form
+    // The UNIQUEs a client can hit are named for the form field
     const details =
       err.constraint === "modules_slug_key"
         ? [{ field: "slug", message: "This slug is taken" }]
-        : [];
+        : err.constraint === "users_email_key"
+          ? [{ field: "email", message: "This email is already registered" }]
+          : [];
     send(res, 409, "CONFLICT", "A record with this key already exists", details);
   } else if (err instanceof pg.DatabaseError && BROKEN_RULE_CODES.has(err.code ?? "")) {
     // The constraint name helps us debug, but stays out of the response

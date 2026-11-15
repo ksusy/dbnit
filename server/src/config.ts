@@ -5,6 +5,8 @@ const envSchema = z.object({
   // The browser sends a bare origin; a path or trailing slash would never match it
   CORS_ORIGIN: z.url().refine((value) => URL.canParse(value) && new URL(value).origin === value),
   DATABASE_URL: z.url(),
+  // HS256 needs a key as long as the hash (32 bytes)
+  JWT_SECRET: z.string().min(32),
 });
 
 const result = envSchema.safeParse(process.env);
@@ -20,4 +22,5 @@ export const config = {
   port: result.data.PORT,
   corsOrigin: result.data.CORS_ORIGIN,
   databaseUrl: result.data.DATABASE_URL,
+  jwtSecret: result.data.JWT_SECRET,
 };

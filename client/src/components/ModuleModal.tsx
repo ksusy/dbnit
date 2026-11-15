@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { deleteModule } from "../api";
+import { deleteModule, isAuthError, SESSION_ERROR_TEXT } from "../api";
 import { installCommand } from "../installCommand";
 import { CATEGORY_LABELS, KIND_LABELS, PLAN_LABELS, PLATFORM_LABELS } from "../labels";
 import type { Module } from "../types/module";
@@ -11,7 +11,7 @@ type Mode = "view" | "edit" | "confirm";
 
 interface ModuleModalProps {
   module: Module;
-  // Edit and Delete show only when the client has an API to write to
+  // Edit and Delete show only for an admin signed in to the API
   writable: boolean;
   onClose: () => void;
   onEdited: () => void;
@@ -51,7 +51,7 @@ export function ModuleModal({ module, writable, onClose, onEdited, onDeleted }: 
       onDeleted();
     } catch (error) {
       console.error(error);
-      setDeleteError(DELETE_ERROR_TEXT);
+      setDeleteError(isAuthError(error) ? SESSION_ERROR_TEXT : DELETE_ERROR_TEXT);
       setBusy(false);
     }
   }

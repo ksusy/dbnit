@@ -1,0 +1,38 @@
+meta {
+  name: login
+  type: http
+  seq: 22
+}
+
+post {
+  url: {{baseUrl}}/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "email": "{{authEmail}}",
+    "password": "bruno-test-password"
+  }
+}
+
+script:post-response {
+  // The cookie is Secure and this run is plain http, so keep the token and send it by hand
+  const cookie = [res.headers["set-cookie"]].flat().find((line) => line.startsWith("session="));
+  bru.setVar("sessionToken", cookie.split(";")[0].slice("session=".length));
+}
+
+assert {
+  res.status: eq 200
+  res.body.email: eq {{authEmail}}
+}
+
+tests {
+  test("cookie is httpOnly, Secure and SameSite", function () {
+    const cookie = [res.headers["set-cookie"]].flat().find((line) => line.startsWith("session="));
+    expect(cookie).to.include("HttpOnly");
+    expect(cookie).to.include("Secure");
+    expect(cookie).to.include("SameSite=Lax");
+  });
+}
