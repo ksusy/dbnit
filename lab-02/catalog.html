@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Module catalog — dbnit</title>
+    <meta name="description" content="Browse dbnit modules: rules, skills, AI checks and packs you install into your AI coding tool, and suggest a new one.">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  </head>
+  <body>
+    <a href="#main">Skip to main content</a>
+    <header>
+      <a href="index.html"><img src="img/logo.svg" alt="dbnit home" width="120" height="32"></a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="catalog.html" aria-current="page">Catalog</a></li>
+          <li><a href="platforms.html">Platforms</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main">
+      <h1>Module catalog</h1>
+      <p>Modules are rules, skills, AI checks and packs that you install into your AI coding tool.</p>
+      <section>
+        <h2>Modules</h2>
+        <article>
+          <h3>pk-missing</h3>
+          <p>Finds tables that have no primary key.</p>
+          <dl>
+            <dt>Kind</dt>
+            <dd>RULE</dd>
+            <dt>Category</dt>
+            <dd>Keys &amp; relations</dd>
+            <dt>Platforms</dt>
+            <dd>Claude Code, Codex, Cursor, GitHub Copilot, Antigravity</dd>
+            <dt>Plan</dt>
+            <dd>Free</dd>
+          </dl>
+        </article>
+        <article>
+          <h3>fk-without-index</h3>
+          <p>Finds foreign key columns that have no index, which makes joins and deletes slow.</p>
+          <dl>
+            <dt>Kind</dt>
+            <dd>RULE</dd>
+            <dt>Category</dt>
+            <dd>Indexes</dd>
+            <dt>Platforms</dt>
+            <dd>Claude Code, Codex, Cursor, GitHub Copilot, Antigravity</dd>
+            <dt>Plan</dt>
+            <dd>Free</dd>
+          </dl>
+        </article>
+        <article>
+          <h3>updated-at-trigger</h3>
+          <p>Adds a trigger that keeps the updated_at column current on every row change.</p>
+          <dl>
+            <dt>Kind</dt>
+            <dd>SKILL</dd>
+            <dt>Category</dt>
+            <dd>Triggers &amp; timestamps</dd>
+            <dt>Platforms</dt>
+            <dd>Claude Code, Codex, Cursor</dd>
+            <dt>Plan</dt>
+            <dd>Free</dd>
+          </dl>
+        </article>
+        <article>
+          <h3>snake-case-names</h3>
+          <p>Checks that tables and columns use lowercase snake_case names.</p>
+          <dl>
+            <dt>Kind</dt>
+            <dd>RULE</dd>
+            <dt>Category</dt>
+            <dd>Naming</dd>
+            <dt>Platforms</dt>
+            <dd>Claude Code, Codex, Cursor, GitHub Copilot, Antigravity</dd>
+            <dt>Plan</dt>
+            <dd>Free</dd>
+          </dl>
+        </article>
+        <article>
+          <h3>schema-review-ai</h3>
+          <p>An AI check that reads the whole schema and points out business logic problems.</p>
+          <dl>
+            <dt>Kind</dt>
+            <dd>AI</dd>
+            <dt>Category</dt>
+            <dd>Business logic</dd>
+            <dt>Platforms</dt>
+            <dd>Claude Code, Cursor, Antigravity</dd>
+            <dt>Plan</dt>
+            <dd>VIP</dd>
+          </dl>
+        </article>
+        <article>
+          <h3>starter-pack</h3>
+          <p>A bundle with the basic rules and skills from every category.</p>
+          <dl>
+            <dt>Kind</dt>
+            <dd>PACK</dd>
+            <dt>Category</dt>
+            <dd>Packs</dd>
+            <dt>Platforms</dt>
+            <dd>Claude Code, Codex, Cursor, GitHub Copilot, Antigravity</dd>
+            <dt>Plan</dt>
+            <dd>Free</dd>
+          </dl>
+        </article>
+      </section>
+      <section>
+        <h2>Suggest a module</h2>
+        <p>Know a check that is missing? Send it to us. All fields are required unless marked optional.</p>
+        <form method="get">
+          <fieldset>
+            <legend>About the module</legend>
+            <p>
+              <label for="module-name">Module name</label>
+              <input type="text" id="module-name" name="name" required minlength="3" maxlength="60">
+            </p>
+            <p>
+              <label for="module-kind">Kind</label>
+              <select id="module-kind" name="kind" required>
+                <option value="">Choose a kind</option>
+                <option value="RULE">RULE</option>
+                <option value="SKILL">SKILL</option>
+                <option value="AI">AI</option>
+                <option value="PACK">PACK</option>
+              </select>
+            </p>
+            <fieldset>
+              <legend>Category</legend>
+              <p>
+                <input type="radio" id="category-structure" name="category" value="structure" required>
+                <label for="category-structure">Structure</label>
+              </p>
+              <p>
+                <input type="radio" id="category-keys-relations" name="category" value="keys-relations" required>
+                <label for="category-keys-relations">Keys &amp; relations</label>
+              </p>
+              <p>
+                <input type="radio" id="category-indexes" name="category" value="indexes" required>
+                <label for="category-indexes">Indexes</label>
+              </p>
+              <p>
+                <input type="radio" id="category-triggers-timestamps" name="category" value="triggers-timestamps" required>
+                <label for="category-triggers-timestamps">Triggers &amp; timestamps</label>
+              </p>
+              <p>
+                <input type="radio" id="category-constraints" name="category" value="constraints" required>
+                <label for="category-constraints">Constraints</label>
+              </p>
+              <p>
+                <input type="radio" id="category-naming" name="category" value="naming" required>
+                <label for="category-naming">Naming</label>
+              </p>
+              <p>
+                <input type="radio" id="category-business-logic" name="category" value="business-logic" required>
+                <label for="category-business-logic">Business logic</label>
+              </p>
+              <p>
+                <input type="radio" id="category-packs" name="category" value="packs" required>
+                <label for="category-packs">Packs</label>
+              </p>
+            </fieldset>
+            <p>
+              <label for="module-link">Link to source (optional)</label>
+              <input type="url" id="module-link" name="link" pattern="https://.*" aria-describedby="module-link-hint">
+            </p>
+            <p id="module-link-hint">Must start with https://.</p>
+            <p>
+              <label for="module-description">Describe the module</label>
+              <textarea id="module-description" name="description" required minlength="20" maxlength="500" rows="5" aria-describedby="module-description-hint"></textarea>
+            </p>
+            <p id="module-description-hint">20–500 characters.</p>
+          </fieldset>
+          <fieldset>
+            <legend>About you</legend>
+            <p>
+              <label for="author-email">Email</label>
+              <input type="email" id="author-email" name="email" required autocomplete="email">
+            </p>
+            <p>
+              <input type="checkbox" id="author-consent" name="consent" required>
+              <label for="author-consent">I agree that my suggestion can be published</label>
+            </p>
+          </fieldset>
+          <button type="submit">Send suggestion</button>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <p>© 2026 dbnit · MIT License</p>
+      <p><a href="https://github.com/ksusy/dbnit">Source on GitHub</a></p>
+    </footer>
+  </body>
+</html>
