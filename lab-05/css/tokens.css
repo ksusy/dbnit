@@ -1,0 +1,109 @@
+/* Design tokens: every value the components use. Names say the purpose, not the look. */
+:root {
+  /* Native controls and scrollbars follow the theme too */
+  color-scheme: light dark;
+
+  /* Colors (HSL) */
+  --color-bg: hsl(240 6.7% 97.1%);
+  --color-surface: hsl(0 0% 100%);
+  --color-surface-alt: hsl(220 12% 95.1%);
+  --color-border: hsl(218 12.9% 87.8%);
+  /* Field border is darker than --color-border: a control edge needs 3:1 */
+  --color-border-control: hsl(218 10.3% 36.3%);
+  --color-text: hsl(218 16.7% 9.4%);
+  --color-text-muted: hsl(218 10.3% 36.3%);
+  --color-accent: hsl(24 72.4% 38.4%);
+  --color-on-accent: hsl(0 0% 100%);
+  --color-error: hsl(4.2 76.5% 40%);
+  --color-backdrop: hsl(220 16.7% 9.4% / 0.5);
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  /* Radii */
+  --radius-card: 0.625rem;
+  --radius-control: 0.5rem;
+  --radius-pill: 999px;
+
+  /* Borders */
+  --border-width: 1px;
+
+  /* Type */
+  --font-text: "Manrope", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 800;
+  --text-sm: 0.8125rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.25rem, 1.13rem + 0.54vw, 1.5625rem);
+  --text-2xl: clamp(1.5625rem, 1.41rem + 0.68vw, 1.953rem);
+  --text-code: 0.9em;
+  --leading-body: 1.55;
+  --leading-tight: 1.2;
+  --tracking-tight: -0.02em;
+  --measure: 70ch;
+  --underline-offset: 0.2em;
+
+  /* Sizes */
+  --control-height: 2.75rem;
+  --size-check: 1.5rem;
+  --size-icon: 1.25rem;
+  --size-card-min: 17.5rem;
+  --size-sidebar: 16rem;
+  --size-form: 40rem;
+  --size-dialog: 32rem;
+  --size-selection-bar: 8.5rem;
+  --size-page: 75rem;
+  --focus-width: 2px;
+
+  /* Shadows and states */
+  --shadow-current: inset 0 -3px 0 var(--color-accent);
+  --shadow-error: 0 0 0 1px var(--color-error);
+  --brightness-hover: 0.9;
+  --brightness-active: 0.8;
+}
+
+/* Dark theme: only the colors change, every component keeps its tokens.
+   System dark applies unless the user chose light; a chosen dark applies always.
+   The two blocks hold the same colors: CSS cannot share one list between a media query and an attribute. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: hsl(220 16.7% 7.1%);
+    --color-surface: hsl(222 18.5% 10.6%);
+    --color-surface-alt: hsl(220 18.2% 12.9%);
+    --color-border: hsl(220 16.1% 18.2%);
+    --color-border-control: hsl(218 11.1% 66.5%);
+    --color-text: hsl(220 18.8% 93.7%);
+    --color-text-muted: hsl(218 11.1% 66.5%);
+    --color-accent: hsl(28.5 79.7% 71%);
+    --color-on-accent: hsl(36 62.5% 6.3%);
+    --color-error: hsl(4 92.5% 68.8%);
+    --color-backdrop: hsl(220 16.1% 4% / 0.7);
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: hsl(220 16.7% 7.1%);
+  --color-surface: hsl(222 18.5% 10.6%);
+  --color-surface-alt: hsl(220 18.2% 12.9%);
+  --color-border: hsl(220 16.1% 18.2%);
+  --color-border-control: hsl(218 11.1% 66.5%);
+  --color-text: hsl(220 18.8% 93.7%);
+  --color-text-muted: hsl(218 11.1% 66.5%);
+  --color-accent: hsl(28.5 79.7% 71%);
+  --color-on-accent: hsl(36 62.5% 6.3%);
+  --color-error: hsl(4 92.5% 68.8%);
+  --color-backdrop: hsl(220 16.1% 4% / 0.7);
+}

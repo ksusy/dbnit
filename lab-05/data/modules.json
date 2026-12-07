@@ -1,0 +1,340 @@
+[
+  {
+    "slug": "pk-missing",
+    "kind": "RULE",
+    "category": "keys-relations",
+    "plan": "FREE",
+    "summary": "Finds tables that have no primary key.",
+    "description": "Lists every table that has no primary key, because rows in such a table cannot be told apart. Each finding comes with a ready ALTER TABLE statement.",
+    "platforms": [
+      "claude-code",
+      "codex",
+      "cursor",
+      "copilot",
+      "antigravity"
+    ]
+  },
+  {
+    "slug": "fk-without-index",
+    "kind": "RULE",
+    "category": "indexes",
+    "plan": "FREE",
+    "summary": "Finds foreign key columns that have no index, which makes joins and deletes slow.",
+    "description": "Looks at every foreign key and checks that its column starts an index. It suggests the CREATE INDEX statement for each one that is missing.",
+    "platforms": [
+      "claude-code",
+      "codex",
+      "cursor",
+      "copilot",
+      "antigravity"
+    ]
+  },
+  {
+    "slug": "updated-at-trigger",
+    "kind": "SKILL",
+    "category": "triggers-timestamps",
+    "plan": "FREE",
+    "summary": "Adds a trigger that keeps the updated_at column current on every row change.",
+    "description": "Creates one shared trigger function and attaches it to every table that has an updated_at column. After that the column always shows the time of the last change.",
+    "platforms": [
+      "claude-code",
+      "codex",
+      "cursor"
+    ]
+  },
+  {
+    "slug": "snake-case-names",
+    "kind": "RULE",
+    "category": "naming",
+    "plan": "FREE",
+    "summary": "Checks that tables and columns use lowercase snake_case names.",
+    "description": "Reports names written in camelCase, PascalCase or with spaces. It also proposes the renamed version for each name.",
+    "platforms": [
+      "claude-code",
+      "codex",
+      "cursor",
+      "copilot",
+      "antigravity"
+    ]
+  },
+  {
+    "slug": "schema-review-ai",
+    "kind": "AI",
+    "category": "business-logic",
+    "plan": "VIP",
+    "summary": "An AI check that reads the whole schema and points out business logic problems.",
+    "description": "Sends the schema to an AI model and asks what the data model cannot express, such as missing states or impossible combinations. The answer is a short list ordered by how much each problem can hurt.",
+    "platforms": [
+      "claude-code",
+      "codex",
+      "antigravity"
+    ]
+  },
+  {
+    "slug": "starter-pack",
+    "kind": "PACK",
+    "category": "packs",
+    "plan": "FREE",
+    "summary": "A bundle with the basic rules and skills from every category.",
+    "description": "Installs the free rules and skills that cover the most common database mistakes. A good first install if you are not sure where to start.",
+    "platforms": [
+      "claude-code",
+      "codex",
+      "cursor",
+      "copilot",
+      "antigravity"
+    ]
+  },
+  {
+    "slug": "column-type-mismatch",
+    "kind": "RULE",
+    "category": "structure",
+    "plan": "FREE",
+    "summary": "Flags dates, numbers and flags that are stored as plain text.",
+    "description": "Compares column names and sample values with their types. A column called is_active or created_on that holds text gets a finding with the better type.",
+    "platforms": [
+      "claude-code",
+      "codex",
+      "cursor",
+      "copilot",
+      "antigravity"
+    ]
+  },
+  {
+    "slug": "wide-table",
+    "kind": "RULE",
+    "category": "structure",
+    "plan": "FREE",
+    "summary": "Warns about tables with too many columns.",
+    "description": "Counts the columns of every table and warns above a limit you can change. A very wide table often hides two or three separate concepts.",
+    "platforms": [
+      "claude-code",
+      "codex",
+      "cursor",
+      "copilot"
+    ]
+  },
+  {
+    "slug": "normalize-skill",
+    "kind": "SKILL",
+    "category": "structure",
+    "plan": "FREE",
+    "summary": "Guides you through splitting a messy table into clean ones.",
+    "description": "Walks through the first three normal forms step by step on your own table. At the end it writes the SQL that creates the new tables and moves the data.",
+    "platforms": [
+      "claude-code",
+      "cursor",
+      "antigravity"
+    ]
+  },
+  {
+    "slug": "orphan-id-columns",
+    "kind": "RULE",
+    "category": "keys-relations",
+    "plan": "FREE",
+    "summary": "Finds columns named like user_id that have no foreign key.",
+    "description": "Looks for columns that end with _id and checks that a foreign key points from them to another table. Without it the database cannot stop broken links.",
+    "platforms": [
+      "claude-code",
+      "codex",
+      "cursor",
+      "copilot",
+      "antigravity"
+    ]
+  },
+  {
+    "slug": "cascade-review",
+    "kind": "SKILL",
+    "category": "keys-relations",
+    "plan": "FREE",
+    "summary": "Helps you choose ON DELETE and ON UPDATE actions for every foreign key.",
+    "description": "Asks what should happen to child rows when a parent row disappears. Then it writes the matching CASCADE, SET NULL or RESTRICT clauses.",
+    "platforms": [
+      "claude-code",
+      "codex",
+      "cursor"
+    ]
+  },
+  {
+    "slug": "duplicate-index",
+    "kind": "RULE",
+    "category": "indexes",
+    "plan": "FREE",
+    "summary": "Finds indexes that cover the same columns twice.",
+    "description": "Compares the column lists of all indexes on a table. Duplicates only slow down writes, so it suggests which one to drop.",
+    "platforms": [
+      "claude-code",
+      "codex",
+      "cursor",
+      "copilot",
+      "antigravity"
+    ]
+  },
+  {
+    "slug": "unused-index",
+    "kind": "RULE",
+    "category": "indexes",
+    "plan": "VIP",
+    "summary": "Finds indexes that the database never uses.",
+    "description": "Reads usage statistics and lists indexes with zero scans over a long period. Dropping them saves disk space and makes inserts faster.",
+    "platforms": [
+      "claude-code",
+      "codex",
+      "antigravity"
+    ]
+  },
+  {
+    "slug": "index-advisor-ai",
+    "kind": "AI",
+    "category": "indexes",
+    "plan": "VIP",
+    "summary": "An AI check that suggests indexes for your slowest queries.",
+    "description": "Takes your query log and the schema and proposes the few indexes that help the most. It explains the trade-off for each one in plain words.",
+    "platforms": [
+      "claude-code",
+      "antigravity"
+    ]
+  },
+  {
+    "slug": "created-at-default",
+    "kind": "RULE",
+    "category": "triggers-timestamps",
+    "plan": "FREE",
+    "summary": "Checks that created_at columns fill themselves.",
+    "description": "Finds created_at columns without a default value. It suggests DEFAULT now() so the application never has to set the time by hand.",
+    "platforms": [
+      "claude-code",
+      "codex",
+      "cursor",
+      "copilot",
+      "antigravity"
+    ]
+  },
+  {
+    "slug": "soft-delete-skill",
+    "kind": "SKILL",
+    "category": "triggers-timestamps",
+    "plan": "FREE",
+    "summary": "Adds a deleted_at column and the filters that go with it.",
+    "description": "Replaces hard deletes with a deleted_at timestamp and creates a view that hides deleted rows. It also adds a partial index so lookups stay fast.",
+    "platforms": [
+      "claude-code",
+      "codex",
+      "cursor",
+      "copilot"
+    ]
+  },
+  {
+    "slug": "not-null-check",
+    "kind": "RULE",
+    "category": "constraints",
+    "plan": "FREE",
+    "summary": "Finds columns that should be NOT NULL but are not.",
+    "description": "Counts the null values in each column and flags the ones that never contain any. Adding NOT NULL there makes the data safer.",
+    "platforms": [
+      "claude-code",
+      "codex",
+      "cursor",
+      "copilot",
+      "antigravity"
+    ]
+  },
+  {
+    "slug": "check-constraint-skill",
+    "kind": "SKILL",
+    "category": "constraints",
+    "plan": "FREE",
+    "summary": "Writes CHECK constraints for prices, ages, dates and similar columns.",
+    "description": "Looks at column names and suggests simple rules, such as price >= 0 or end_date >= start_date. You review each rule before it is added.",
+    "platforms": [
+      "claude-code",
+      "cursor",
+      "copilot"
+    ]
+  },
+  {
+    "slug": "plural-table-names",
+    "kind": "RULE",
+    "category": "naming",
+    "plan": "FREE",
+    "summary": "Checks that table names follow one style, singular or plural.",
+    "description": "Counts how many tables use singular and how many use plural names. It points out the odd ones so the whole schema reads the same.",
+    "platforms": [
+      "claude-code",
+      "codex",
+      "cursor",
+      "copilot",
+      "antigravity"
+    ]
+  },
+  {
+    "slug": "reserved-words",
+    "kind": "RULE",
+    "category": "naming",
+    "plan": "FREE",
+    "summary": "Warns about names that are reserved words in SQL.",
+    "description": "Compares table and column names with the reserved word list of PostgreSQL. Names like user or order need quotes everywhere, so it suggests safer ones.",
+    "platforms": [
+      "claude-code",
+      "codex",
+      "cursor",
+      "copilot",
+      "antigravity"
+    ]
+  },
+  {
+    "slug": "money-as-float",
+    "kind": "RULE",
+    "category": "business-logic",
+    "plan": "FREE",
+    "summary": "Finds money stored in float columns.",
+    "description": "Looks for price, total and amount columns that use float or double precision. It suggests numeric with a fixed scale to avoid rounding errors.",
+    "platforms": [
+      "claude-code",
+      "codex",
+      "cursor",
+      "copilot",
+      "antigravity"
+    ]
+  },
+  {
+    "slug": "audit-trail-ai",
+    "kind": "AI",
+    "category": "business-logic",
+    "plan": "VIP",
+    "summary": "An AI check that finds tables which need a change history.",
+    "description": "Reads the schema and decides which tables hold data that people may need to explain later, like orders or roles. For each one it proposes an audit table and a trigger.",
+    "platforms": [
+      "claude-code",
+      "codex",
+      "antigravity"
+    ]
+  },
+  {
+    "slug": "indexes-pack",
+    "kind": "PACK",
+    "category": "packs",
+    "plan": "FREE",
+    "summary": "All index rules and skills in one install.",
+    "description": "Bundles the missing, duplicate and unused index checks with the index skills. Install it when speed is your main concern.",
+    "platforms": [
+      "claude-code",
+      "codex",
+      "cursor",
+      "copilot"
+    ]
+  },
+  {
+    "slug": "vip-full-pack",
+    "kind": "PACK",
+    "category": "packs",
+    "plan": "VIP",
+    "summary": "Every module of dbnit, including all AI checks.",
+    "description": "Installs every rule, skill and AI check in the catalog and keeps them in one folder. It is meant for teams that run full reviews of their schema.",
+    "platforms": [
+      "claude-code",
+      "codex",
+      "antigravity"
+    ]
+  }
+]
