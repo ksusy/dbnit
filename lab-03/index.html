@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>dbnit — database quality checks</title>
+    <meta name="description" content="A web tool that checks database quality: it reviews the schema, suggests missing indexes and triggers, and builds an improvement plan.">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;family=Manrope:wght@400;600;800&amp;display=swap">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body class="page">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <a class="site-header__logo" href="index.html"><img src="img/logo.svg" alt="dbnit home" width="120" height="32"></a>
+      <nav aria-label="Main">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="index.html" aria-current="page">Home</a></li>
+          <li><a class="site-nav__link" href="catalog.html">Catalog</a></li>
+          <li><a class="site-nav__link" href="platforms.html">Platforms</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main class="site-main" id="main">
+      <h1>dbnit</h1>
+      <p>Find weak spots in your database before they hurt.</p>
+      <p>dbnit checks database quality and keeps a catalog of AI-tool modules: rules, skills, AI checks and packs.</p>
+      <figure>
+        <img src="img/schema-check.svg" alt="A table without a primary key, flagged by dbnit with a suggested ALTER TABLE fix" width="480" height="240">
+        <figcaption>A typical finding and its fix.</figcaption>
+      </figure>
+      <section class="page-section" id="what-dbnit-checks">
+        <h2>What dbnit checks</h2>
+        <ul>
+          <li>Structure: tables, columns and data types</li>
+          <li>Keys &amp; relations: primary and foreign keys</li>
+          <li>Indexes: missing or unused indexes</li>
+          <li>Triggers &amp; timestamps: created and updated times</li>
+          <li>Constraints: NOT NULL, UNIQUE and CHECK rules</li>
+          <li>Naming: consistent table and column names</li>
+          <li>Business logic: rules the data must follow</li>
+        </ul>
+      </section>
+      <section class="page-section" id="how-it-works">
+        <h2>How it works</h2>
+        <ol>
+          <li>Paste your schema (DDL).</li>
+          <li>Get findings ranked by severity.</li>
+          <li>Apply the suggested SQL fix.</li>
+        </ol>
+      </section>
+      <section class="page-section" id="plans">
+        <h2>Plans</h2>
+        <div class="table-wrap" role="region" aria-label="Plans table" tabindex="0">
+          <table class="table">
+            <caption class="table__caption">Free and VIP plans compared</caption>
+            <thead>
+              <tr>
+                <th class="table__cell table__cell--head" scope="col">Feature</th>
+                <th class="table__cell table__cell--head" scope="col">Free</th>
+                <th class="table__cell table__cell--head" scope="col">VIP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th class="table__cell" scope="row">Browse catalog</th>
+                <td class="table__cell">Yes</td>
+                <td class="table__cell">Yes</td>
+              </tr>
+              <tr>
+                <th class="table__cell" scope="row">Copy install command</th>
+                <td class="table__cell">Yes</td>
+                <td class="table__cell">Yes</td>
+              </tr>
+              <tr>
+                <th class="table__cell" scope="row">Basic rules</th>
+                <td class="table__cell">Yes</td>
+                <td class="table__cell">Yes</td>
+              </tr>
+              <tr>
+                <th class="table__cell" scope="row">All rules</th>
+                <td class="table__cell">No</td>
+                <td class="table__cell">Yes</td>
+              </tr>
+              <tr>
+                <th class="table__cell" scope="row">Check history</th>
+                <td class="table__cell">No</td>
+                <td class="table__cell">Yes</td>
+              </tr>
+              <tr>
+                <th class="table__cell" scope="row">Statistics</th>
+                <td class="table__cell">No</td>
+                <td class="table__cell">Yes</td>
+              </tr>
+              <tr>
+                <th class="table__cell" scope="row">AI improvement plan</th>
+                <td class="table__cell">No</td>
+                <td class="table__cell">Yes, monthly token quota</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="page-section" id="get-started">
+        <h2>Get started</h2>
+        <p>Browse the <a href="catalog.html">catalog</a> or pick your tool on the <a href="platforms.html">platforms</a> page.</p>
+      </section>
+    </main>
+    <nav class="sidebar" aria-labelledby="sidebar-title">
+      <h2 class="sidebar__title" id="sidebar-title">On this page</h2>
+      <ul class="sidebar__list">
+        <li class="sidebar__item"><a href="#what-dbnit-checks">What dbnit checks</a></li>
+        <li class="sidebar__item"><a href="#how-it-works">How it works</a></li>
+        <li class="sidebar__item"><a href="#plans">Plans</a></li>
+        <li class="sidebar__item"><a href="#get-started">Get started</a></li>
+      </ul>
+    </nav>
+    <footer class="site-footer">
+      <p class="site-footer__text">© 2026 dbnit · MIT License</p>
+      <p class="site-footer__text"><a href="https://github.com/ksusy/dbnit">Source on GitHub</a></p>
+    </footer>
+  </body>
+</html>
