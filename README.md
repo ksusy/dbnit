@@ -4,11 +4,11 @@ Find weak spots in your database before they hurt.
 
 dbnit is a public catalog of database checks (rules, agent skills, AI checks and packs) with a copy-paste install command for each module and a setup page per AI tool. A planned schema analyzer will take pasted SQL DDL and return findings with severity, an explanation and a ready SQL fix.
 
-Status: course project "Web programming", labs 1–10 done. The catalog, sign-in and admin editing work locally; the analyzer is not built yet.
+Status: course project "Web programming", labs 1–10 built; the live deployment of lab 10 is still pending. The catalog, sign-in and admin editing work locally; the analyzer is not built yet.
 
 ## Links
 
-- Live app: <https://dbnit.netlify.app> (deployment paused, not available yet; planned: client on Netlify, API on Render, database on Neon)
+- Live app: not available yet (deployment paused; planned: client on Netlify, API on Render, database on Neon)
 - Versions signpost: <https://ksusy.github.io/dbnit/>
 - Repository: <https://github.com/ksusy/dbnit>
 - Lab versions on GitHub Pages: see [Lab reports](#lab-reports)
@@ -236,6 +236,17 @@ The same requests, with status checks, are in the Bruno collection `server/reque
 | CheckRun | not built | One run of checks against a connection (planned) |
 | Finding | not built | One problem found by a run, with a fix (planned) |
 
+```mermaid
+erDiagram
+    categories ||--o{ modules : "groups"
+    modules ||--o{ module_platforms : "works on"
+    platforms ||--o{ module_platforms : "supports"
+```
+
+- `categories` 1 → N `modules`: every module has exactly one category (`category_id NOT NULL`). `ON DELETE RESTRICT`: a category that still has modules cannot be deleted.
+- `modules` N ↔ M `platforms` through `module_platforms` (primary key `(module_id, platform_id)`, so a pair is stored once). `ON DELETE CASCADE` on `module_id`: deleting a module removes its platform links; `ON DELETE RESTRICT` on `platform_id`: a platform that modules still use cannot be deleted.
+- `users` has no foreign keys yet; it only stores accounts and roles.
+
 Module kinds: `RULE` (a deterministic check), `SKILL` (an agent skill to install), `AI` (AI-assisted analysis), `PACK` (a ready set of modules). The product roles are Guest, Free, VIP and Admin; only Free and Admin exist as account roles so far. The schema is in `server/migrations/`.
 
 ## Quality and security
@@ -288,11 +299,11 @@ Reports are in Ukrainian. Each version is a frozen copy on GitHub Pages.
 | 7 | React | Components, forms, routing | [lab-07](docs/lab-07.md) | [open](https://ksusy.github.io/dbnit/lab-07/) |
 | 8 | REST API | Express server with `/api/v1/modules` | [lab-08](docs/lab-08.md) | [open](https://ksusy.github.io/dbnit/lab-08/) (the API runs locally) |
 | 9 | Database and CRUD | PostgreSQL schema, migration, seed, CRUD | [lab-09](docs/lab-09.md) | [open](https://ksusy.github.io/dbnit/lab-09/) (read-only copy) |
-| 10 | Security and deployment | Login, roles, hardening, live deployment | [lab-10](docs/lab-10.md) | [open](https://ksusy.github.io/dbnit/lab-10/) (read-only copy) |
+| 10 | Security and deployment | Login, roles, hardening, deployment setup | [lab-10](docs/lab-10.md) | [open](https://ksusy.github.io/dbnit/lab-10/) (read-only copy) |
 
-## AI usage
+## AI usage (Використання ШІ)
 
-Every AI use is listed here.
+Every AI use is listed here. Lab reports in `docs/` were drafted with Claude Code and checked by me against the code and the screenshots.
 
 | Lab | Tool | Purpose | How checked |
 | --- | --- | --- | --- |
@@ -306,6 +317,7 @@ Every AI use is listed here.
 | 8 | Claude Code (Opus, Sonnet, Haiku); Antigravity CLI (Gemini) | Planning, `server/` code, request collection, review against the lab, mechanical checks; read-only second opinion | Ran the server, checked responses with `curl`, `tsc` and the linter; checked each remark against the code because it can be wrong |
 | 9 | Claude Code (Opus, Sonnet, Haiku); Antigravity CLI (Gemini) | Planning, migrations, seed, PostgreSQL repository, database error handling, client-to-API wiring, review of schema and code, mechanical checks; second read-only review | Ran migrations and seed on a real database, checked queries and errors in `psql`, went through the full cycle in the browser, read the `EXPLAIN` plans myself; checked each remark before fixing |
 | 10 | Claude Code (Opus, Sonnet, Haiku) | Planning, drafting auth, hardening, CI and deployment config, security audit, review. A Gemini review via Antigravity CLI was attempted but produced no output (missing permission to run commands) | Read every line, repeated the `curl` checks on the local API, Lighthouse, `npm audit`, `npm run lint` and `npm run build` in CI |
+| Docs | Claude Code (Opus, Sonnet, Haiku) | Drafting the lab reports 1–10 and this README; screenshots with headless Chrome; review of the reports against the course materials | Checked each fact against the code, the branches and the screenshots |
 
 ## License
 
