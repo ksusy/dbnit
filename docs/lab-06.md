@@ -224,9 +224,25 @@ function getElement<T extends Element>(
 
 CSS (`catalog.html`, <https://jigsaw.w3.org/css-validator/validator?uri=https://ksusy.github.io/dbnit/lab-06/catalog.html>): 0 помилок і 6 повідомлень «CSS variables are currently not statically checked». Валідатор не може перевірити значення зі змінних `var(--…)`, це не помилка стилів.
 
-## Помилка, яку виявив компілятор
+## Помилки, які виявив компілятор
 
-Нижче — відтворення, а не помилка з історії проєкту. Я додала до `LoadState` новий стан `{ status: "empty" }` і запустила `npx tsc` на коді лабораторної:
+### Помилки, знайдені під час перенесення
+
+Під час перенесення `app.js` на TypeScript компілятор знайшов два місця, які в JavaScript працювали лише випадково. Щоб показати їх для звіту, я повернула в копію `src/app.ts` гілки `lab-06` два рядки з `js/app.js` лабораторної 5 і запустила `npx tsc --noEmit`:
+
+```text
+src/app.ts(94,10): error TS18048: 'option' is possibly 'undefined'.
+src/app.ts(185,5): error TS2322: Type 'number' is not assignable to type 'string'.
+```
+
+| Код лабораторної 5 | Що не так | Виправлення в `app.ts` |
+| --- | --- | --- |
+| `return option.textContent;` у `categoryLabel` | `find` повертає `undefined`, якщо категорії немає в списку; у JavaScript це падіння `TypeError` під час показу картки | `return option?.textContent ?? value;` (рядок 94) — невідома категорія показується своїм кодом |
+| `count.textContent = allModules.filter(…).length;` | `textContent` чекає рядок, а `length` — число; браузер мовчки перетворював його сам | `String(…)` (рядок 185) — перетворення видно в коді |
+
+### Перевірка повноти `switch`
+
+Другий приклад — навмисний: я додала до `LoadState` новий стан `{ status: "empty" }` і запустила `npx tsc`:
 
 ```text
 src/app.ts(214,13): error TS2322: Type '{ status: "empty"; }' is not assignable to type 'never'.
@@ -246,8 +262,6 @@ src/app.ts(214,13): error TS2322: Type '{ status: "empty"; }' is not assignable 
 ## Труднощі та рішення
 
 - **`includes` не приймає `unknown`.** `list.includes(value)` чекає значення вузького типу, а в перевірці воно `unknown`. Використала `list.some((item) => item === value)`, пояснення залишила в коментарі.
-- **Дві системи збірки в одному репозиторії.** Старі гілки `lab-01`…`lab-05` публікують статичні файли, а з шостої потрібні `npm ci`, `lint` і `build`. Кожна гілка запускає власну копію workflow, тому старі версії не зачеплені, а `lab-06` збирає клієнт перед публікацією (коміт `7f2bccb`).
-- **Husky у CI.** Хуки потрібні лише для локальних комітів, тому в workflow задано `HUSKY: 0`.
 - **Три HTML-сторінки.** Vite за замовчуванням збирає одну; у `vite.config.ts` описано три входи (`index`, `catalog`, `platforms`).
 
 ## Висновок
@@ -258,5 +272,5 @@ src/app.ts(214,13): error TS2322: Type '{ status: "empty"; }' is not assignable 
 
 | Інструмент | Для чого | Як перевірила |
 | --- | --- | --- |
-| Claude Code (Opus, Sonnet, Haiku) | План, чернетки типів, перевірки даних і перенесення `app.js` на TypeScript, налаштування ESLint, Prettier, Husky і workflow | Прочитала кожен рядок; сама запустила `npm run lint` і `npm run build`; перевірила опублікований каталог у браузері |
+| Claude Code (Opus, Sonnet, Haiku) | План, чернетки типів, перевірки даних і перенесення `app.js` на TypeScript, налаштування ESLint, Prettier, Husky і workflow; чернетка цього звіту й знімків екрана | Прочитала кожен рядок; сама запустила `npm run lint` і `npm run build`; перевірила опублікований каталог у браузері |
 | Antigravity CLI (Gemini) | Незалежне рев'ю за вимогами лабораторної | Перевірила кожне зауваження перед виправленням |
