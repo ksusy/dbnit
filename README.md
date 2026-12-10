@@ -4,11 +4,12 @@ Find weak spots in your database before they hurt.
 
 dbnit is a public catalog of database checks (rules, agent skills, AI checks and packs) with a copy-paste install command for each module and a setup page per AI tool. A planned schema analyzer will take pasted SQL DDL and return findings with severity, an explanation and a ready SQL fix.
 
-Status: course project "Web programming", labs 1–10 built; the live deployment of lab 10 is still pending. The catalog, sign-in and admin editing work locally; the analyzer is not built yet.
+Status: course project "Web programming", labs 1–10 done and deployed. The catalog, sign-in and admin editing work on the live site; the analyzer is not built yet.
 
 ## Links
 
-- Live app: not available yet (deployment paused; planned: client on Netlify, API on Render, database on Neon)
+- Live app (client): <https://dbnit.netlify.app>
+- API (server): <https://dbnit.onrender.com/api/v1/modules> (the client reaches it through the Netlify proxy at `/api/v1`)
 - Versions signpost: <https://ksusy.github.io/dbnit/>
 - Repository: <https://github.com/ksusy/dbnit>
 - Lab versions on GitHub Pages: see [Lab reports](#lab-reports)
@@ -266,12 +267,12 @@ Each push to a `lab-NN` branch runs a GitHub Actions workflow. Lab 1–5 branche
 
 One-time setup after the first run: **Settings → Pages → Deploy from a branch → `gh-pages` / (root)**.
 
-Deployment is currently paused, so the live app is not available yet. It has three parts. The browser only talks to Netlify: it forwards `/api/*` to the API, so the session cookie stays on one site.
+The live app has three parts. The browser only talks to Netlify: it forwards `/api/*` to the API, so the session cookie stays on one site.
 
 | Part | Service | Settings |
 | --- | --- | --- |
 | Database | [Neon](https://neon.tech) (PostgreSQL) | Create a project, copy the direct (not pooled) connection string with `sslmode=require`: migrations take a session lock that a pooled connection can lose |
-| API | [Render](https://render.com) web service `dbnit-api` | Root directory `server`; build `npm ci --include=dev && npm run build`; start `npm run migrate -- up && npm start`; environment `DATABASE_URL` (Neon), `JWT_SECRET` (new random value), `CORS_ORIGIN=https://dbnit.netlify.app`, `NODE_VERSION=24` |
+| API | [Render](https://render.com) web service `dbnit` (<https://dbnit.onrender.com>) | Root directory `server`; build `npm ci --include=dev && npm run build`; start `npm run migrate -- up && npm start`; environment `DATABASE_URL` (Neon), `JWT_SECRET` (new random value), `CORS_ORIGIN=https://dbnit.netlify.app`, `NODE_VERSION=24` |
 | Client | [Netlify](https://www.netlify.com) site `dbnit` | Everything is in `netlify.toml`: build in `client/` with `VITE_API_URL=/api`, the `/api/*` proxy, security headers, long cache for hashed assets |
 
 The start command applies new migrations before the API starts. Fill the catalog once and create the first admin from your machine. Put the Neon connection string into the `DATABASE_URL` variable of that terminal (it wins over `server/.env`):
@@ -286,7 +287,7 @@ The free Render plan sleeps when idle, so the first request after a pause can ta
 
 ## Lab reports
 
-Reports are in Ukrainian. Each version is a frozen copy on GitHub Pages.
+Reports are in Ukrainian. Each version is a frozen copy on GitHub Pages. The final project report, with checks of the live app, is [docs/project.md](docs/project.md).
 
 | Lab | Topic | What dbnit gets | Report | Version |
 | --- | --- | --- | --- | --- |
@@ -299,7 +300,7 @@ Reports are in Ukrainian. Each version is a frozen copy on GitHub Pages.
 | 7 | React | Components, forms, routing | [lab-07](docs/lab-07.md) | [open](https://ksusy.github.io/dbnit/lab-07/) |
 | 8 | REST API | Express server with `/api/v1/modules` | [lab-08](docs/lab-08.md) | [open](https://ksusy.github.io/dbnit/lab-08/) (the API runs locally) |
 | 9 | Database and CRUD | PostgreSQL schema, migration, seed, CRUD | [lab-09](docs/lab-09.md) | [open](https://ksusy.github.io/dbnit/lab-09/) (read-only copy) |
-| 10 | Security and deployment | Login, roles, hardening, deployment setup | [lab-10](docs/lab-10.md) | [open](https://ksusy.github.io/dbnit/lab-10/) (read-only copy) |
+| 10 | Security and deployment | Login, roles, hardening, deployment setup | [lab-10](docs/lab-10.md) | [open](https://ksusy.github.io/dbnit/lab-10/) (read-only copy), [live app](https://dbnit.netlify.app) |
 
 ## AI usage (Використання ШІ)
 
@@ -317,6 +318,7 @@ Every AI use is listed here. Lab reports in `docs/` were drafted with Claude Cod
 | 8 | Claude Code (Opus, Sonnet, Haiku); Antigravity CLI (Gemini) | Planning, `server/` code, request collection, review against the lab, mechanical checks; read-only second opinion | Ran the server, checked responses with `curl`, `tsc` and the linter; checked each remark against the code because it can be wrong |
 | 9 | Claude Code (Opus, Sonnet, Haiku); Antigravity CLI (Gemini) | Planning, migrations, seed, PostgreSQL repository, database error handling, client-to-API wiring, review of schema and code, mechanical checks; second read-only review | Ran migrations and seed on a real database, checked queries and errors in `psql`, went through the full cycle in the browser, read the `EXPLAIN` plans myself; checked each remark before fixing |
 | 10 | Claude Code (Opus, Sonnet, Haiku) | Planning, drafting auth, hardening, CI and deployment config, security audit, review. A Gemini review via Antigravity CLI was attempted but produced no output (missing permission to run commands) | Read every line, repeated the `curl` checks on the local API, Lighthouse, `npm audit`, `npm run lint` and `npm run build` in CI |
+| Final project | Claude Code (Opus, Sonnet, Haiku) | Improving the formatting of the report `docs/project.md` | Went through every scenario on the live site myself; checked each fact against the code, the screenshots and the API responses |
 | Docs | Claude Code (Opus, Sonnet, Haiku) | Drafting the lab reports 1–10 and this README; screenshots with headless Chrome; review of the reports against the course materials | Checked each fact against the code, the branches and the screenshots |
 
 ## License
